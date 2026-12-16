@@ -1,8 +1,5 @@
-// бургер-меню на телефоне
-const burger = document.querySelector('#burger');
+import '../stylesheets/style.css';
+import '../stylesheets/home.css';
+import './navigation.js';
 
-if (burger) {
-  burger.addEventListener('click', () => {
-    burger.classList.toggle('active');
-  });
-}
+// Здесь будет JavaScript страницы «Главная».

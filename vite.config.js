@@ -6,73 +6,27 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, 'src');
 const outDir = path.resolve(__dirname, 'docs');
 
+// Все HTML-страницы, которые должны попасть в production-сборку.
 const pages = {
-  main: {
-    file: 'index.html',
-    chunks: ['/javascripts/index.js', '/javascripts/allStyles.js']
-  },
-  articles: {
-    file: 'pages/articles.html',
-    chunks: ['/javascripts/index.js', '/javascripts/allStyles.js']
-  },
-  dictionary: {
-    file: 'pages/dictionary.html',
-    chunks: ['/javascripts/index.js', '/javascripts/allStyles.js']
-  },
-  guides: {
-    file: 'pages/guides.html',
-    chunks: ['/javascripts/index.js', '/javascripts/allStyles.js']
-  },
-  about: {
-    file: 'pages/about.html',
-    chunks: ['/javascripts/index.js', '/javascripts/allStyles.js']
-  },
-  styleguide: {
-    file: 'pages/styleguide.html',
-    chunks: ['/javascripts/styleguide.js']
-  }
+  main: 'index.html',
+  about: 'pages/about.html',
+  creation: 'pages/creation.html',
+  sales: 'pages/sales.html',
+  markets: 'pages/markets.html',
+  authors: 'pages/authors.html',
+  handbook: 'pages/handbook.html',
+  styleguide: 'pages/styleguide.html'
 };
 
-const chunksByFile = Object.fromEntries(
-  Object.values(pages).map(({ file, chunks }) => [file, chunks])
-);
-
-function pageChunksPlugin() {
-  return {
-    name: 'page-chunks',
-    transformIndexHtml: {
-      order: 'pre',
-      handler(html, ctx) {
-        const relFile = path
-          .relative(root, ctx.filename)
-          .split(path.sep)
-          .join('/');
-        const chunks = chunksByFile[relFile];
-        if (!chunks) return html;
-
-        return {
-          html,
-          tags: chunks.map((src) => ({
-            tag: 'script',
-            attrs: { type: 'module', src },
-            injectTo: 'body'
-          }))
-        };
-      }
-    }
-  };
-}
-
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, isPreview }) => ({
   root,
-  base: command === 'build' ? '/stick-it/' : '/',
-  plugins: [pageChunksPlugin()],
+  base: command === 'build' || isPreview ? '/stick-it/' : '/',
   build: {
     outDir,
     emptyOutDir: true,
     rollupOptions: {
       input: Object.fromEntries(
-        Object.entries(pages).map(([name, { file }]) => [
+        Object.entries(pages).map(([name, file]) => [
           name,
           path.resolve(root, file)
         ])
