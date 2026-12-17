@@ -1,4 +1,14 @@
 @import 'reset.css';
 @import 'fonts.css';
 @import 'layout.css';
+
+@import 'home.css';
+@import 'about.css';
+@import 'creation.css';
+@import 'sales.css';
+@import 'markets.css';
+@import 'handbook.css';
+@import 'styleguide.css';
+
+@import 'animations.css';
 @import 'adaptive.css';

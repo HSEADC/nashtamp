@@ -1,5 +1,3 @@
 import '../stylesheets/style.css';
-import '../stylesheets/home.css';
+import './footer.js';
 import './navigation.js';
-
-// Здесь будет JavaScript страницы «Главная».

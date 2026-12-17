@@ -1,5 +1,5 @@
-/* Индивидуальные стили страницы «Главная». */
+/* стили страницы главная */
 .page--home .page__content p {
-  margin-top: 24px;
-  max-width: 640px;
+  margin-top: 24rem;
+  max-width: 640rem;
 }

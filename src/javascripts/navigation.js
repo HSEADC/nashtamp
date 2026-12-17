@@ -1,37 +1,20 @@
-// Общее мобильное меню на всех страницах медиа.
+// общее мобильное меню
 const burger = document.querySelector('#burger');
-const nav = document.querySelector('#main-nav');
+const links = document.querySelectorAll('.header__link');
 
-if (burger && nav) {
-  const mobile = window.matchMedia('(max-width: 760px)');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('header__burger--active');
+});
 
-  function setOpen(open) {
-    burger.classList.toggle('active', open);
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    nav.hidden = mobile.matches && !open;
+links.forEach((link) => {
+  link.addEventListener('click', () => {
+    burger.classList.remove('header__burger--active');
+  });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && burger.classList.contains('header__burger--active')) {
+    burger.classList.remove('header__burger--active');
+    burger.focus();
   }
-
-  function syncMenu() {
-    burger.hidden = !mobile.matches;
-    setOpen(false);
-  }
-
-  burger.addEventListener('click', () => {
-    setOpen(burger.getAttribute('aria-expanded') !== 'true');
-  });
-
-  nav.addEventListener('click', (event) => {
-    if (event.target.closest('a') && mobile.matches) setOpen(false);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      burger.focus();
-    }
-  });
-
-  mobile.addEventListener('change', syncMenu);
-  syncMenu();
-}
+});

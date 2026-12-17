@@ -1,0 +1,108 @@
+/* навигация */
+.styleguide-nav__link {
+  transition: color 0.18s ease;
+}
+
+.styleguide-nav__link::before {
+  transform: translateY(var(--nav-shift)) scaleX(0.1);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 0.24s ease, opacity 0.18s ease;
+}
+
+.styleguide-nav__link:hover::before,
+.styleguide-nav__link:focus-visible::before,
+.styleguide-nav__link--active::before {
+  transform: translateY(var(--nav-shift)) scaleX(1);
+  opacity: 1;
+}
+
+/* характер */
+.brand-character__slider--expressive {
+  --target: 58%;
+}
+
+.brand-character__slider--friendly {
+  --target: 62%;
+}
+
+.brand-character__slider--experimental {
+  --target: 51%;
+}
+
+.brand-character__slider--ironic {
+  --target: 48%;
+}
+
+.brand-character__slider--accessible {
+  --target: 60%;
+}
+
+.brand-character__thumb {
+  left: 5%;
+}
+
+.brand-character__slider--filled .brand-character__thumb {
+  left: var(--target);
+  transition: left 1.4s ease-in-out;
+}
+
+/* ценности */
+.brand-values__item {
+  transition: transform 0.28s ease;
+}
+
+.brand-values__item::before {
+  transition: opacity 0.25s ease;
+}
+
+.brand-values__item:hover {
+  transform: translateX(var(--values-shift, -28rem));
+}
+
+.brand-values__item:hover::before {
+  opacity: 1;
+}
+
+/* цвета */
+.palette__swatch {
+  transition: transform 0.25s ease;
+}
+
+.palette__swatch:hover {
+  transform: translateY(-18rem);
+}
+
+/* фотостиль */
+.photo-style__button {
+  transition: transform 0.2s ease;
+}
+
+.photo-style__button:hover,
+.photo-style__button--active {
+  transform: translateX(var(--photo-shift, 6rem));
+}
+
+/* карточки */
+.article-card {
+  transition: color 0.2s, border-color 0.2s;
+}
+
+/* настройки уменьшенного движения */
+@media (prefers-reduced-motion: reduce) {
+  .brand-character__thumb,
+  .brand-character__slider--filled .brand-character__thumb {
+    left: var(--target);
+    transition: none;
+  }
+
+  .brand-values__item,
+  .brand-values__item::before,
+  .palette__swatch,
+  .photo-style__button,
+  .styleguide-nav__link,
+  .styleguide-nav__link::before,
+  .article-card {
+    transition: none;
+  }
+}

@@ -6,19 +6,1257 @@
     <title>Стайлгайд</title>
   </head>
   <body class="styleguide">
-    <header class="header styleguide__header">
-      <a href="../index.html">На главную</a>
-    </header>
+    <div class="styleguide__layout">
+      <aside class="styleguide-nav">
+        <a class="styleguide-nav__logo" href="../index.html"
+          ><img src="../images/logo.svg" alt="наштамп"
+        /></a>
+        <button
+          class="styleguide-nav__burger"
+          type="button"
+          title="Содержание"
+        ></button>
+        <nav class="styleguide-nav__links">
+          <a
+            class="styleguide-nav__link styleguide-nav__link--magenta styleguide-nav__link--active"
+            href="#brand"
+            >о&nbsp;бренде</a
+          >
+          <a
+            class="styleguide-nav__link styleguide-nav__link--cyan"
+            href="#logo"
+            >логотип</a
+          >
+          <a
+            class="styleguide-nav__link styleguide-nav__link--yellow"
+            href="#colors"
+            >цвета</a
+          >
+          <a
+            class="styleguide-nav__link styleguide-nav__link--magenta"
+            href="#typography"
+            >типографика</a
+          >
+          <a
+            class="styleguide-nav__link styleguide-nav__link--cyan"
+            href="#graphics"
+            >графика</a
+          >
+          <a
+            class="styleguide-nav__link styleguide-nav__link--yellow"
+            href="#photo"
+            >фотостиль</a
+          >
+          <a
+            class="styleguide-nav__link styleguide-nav__link--magenta"
+            href="#ui-kit"
+            >ui-kit</a
+          >
+          <a
+            class="styleguide-nav__link styleguide-nav__link--cyan"
+            href="#grid"
+            >сетка</a
+          >
+          <a
+            class="styleguide-nav__link styleguide-nav__link--yellow"
+            href="#carriers"
+            >носители</a
+          >
+        </nav>
+      </aside>
+      <main class="styleguide__main">
+        <section class="styleguide-hero" id="top">
+          <h1 class="styleguide-hero__title" id="styleguide-title">
+            <span class="styleguide-hero__line">стайл</span>
+            <span class="styleguide-hero__line styleguide-hero__line--accent"
+              ><span>гайд</span></span
+            >
+          </h1>
+          <!-- анимация первого экрана добавить -->
+        </section>
+        <section class="styleguide__section brand" id="brand">
+          <div class="brand-process">
+            <div class="styleguide__split brand-process__intro">
+              <h2 class="brand-process__title">
+                от&nbsp;идеи<br />до&nbsp;тиража
+              </h2>
+              <div class="styleguide__copy">
+                <p class="brand-process__lead">
+                  «наштамп» — медиа об&nbsp;авторском мерче и&nbsp;развитии
+                  собственного творческого дела
+                </p>
+                <p class="brand-process__description">
+                  Рассказываем, как воплощать идеи в&nbsp;физических предметах,
+                  создавать коллекции и&nbsp;находить своих покупателей
+                </p>
+              </div>
+            </div>
+            <div class="brand-process__cards">
+              <article class="brand-process__card brand-process__card--cyan">
+                <img
+                  class="brand-process__card-background styleguide__image-desktop"
+                  src="../images/styleguide/process-background-cyan.svg"
+                  alt=""
+                />
+                <img
+                  class="brand-process__card-background styleguide__image-mobile"
+                  src="../images/styleguide/mobile/process-background-cyan.svg"
+                  alt=""
+                />
+                <span class="brand-process__card-caption"
+                  >01 /<br />создание</span
+                >
+                <h3 class="brand-process__card-title">идея</h3>
+                <img
+                  class="brand-process__mark"
+                  src="../images/styleguide/process-mark-target.png"
+                  alt=""
+                />
+              </article>
+              <article class="brand-process__card brand-process__card--magenta">
+                <img
+                  class="brand-process__card-background styleguide__image-desktop"
+                  src="../images/styleguide/process-background-magenta.svg"
+                  alt=""
+                />
+                <img
+                  class="brand-process__card-background styleguide__image-mobile"
+                  src="../images/styleguide/mobile/process-background-magenta.svg"
+                  alt=""
+                />
+                <span class="brand-process__card-caption"
+                  >02 /<br />проектирование</span
+                >
+                <h3 class="brand-process__card-title">макет</h3>
+                <img
+                  class="brand-process__mark"
+                  src="../images/styleguide/process-mark-corners.png"
+                  alt=""
+                />
+              </article>
+              <article class="brand-process__card brand-process__card--yellow">
+                <img
+                  class="brand-process__card-background styleguide__image-desktop"
+                  src="../images/styleguide/process-background-yellow.svg"
+                  alt=""
+                />
+                <img
+                  class="brand-process__card-background styleguide__image-mobile"
+                  src="../images/styleguide/mobile/process-background-yellow.svg"
+                  alt=""
+                />
+                <span class="brand-process__card-caption"
+                  >03 /<br />производство</span
+                >
+                <h3 class="brand-process__card-title">тираж</h3>
+                <img
+                  class="brand-process__mark"
+                  src="../images/styleguide/process-mark-stripes.png"
+                  alt=""
+                />
+              </article>
+            </div>
+          </div>
+          <h2 class="brand__title">какие мы?</h2>
+          <div class="styleguide__row brand-character">
+            <h3 class="brand-character__title">характер</h3>
+            <div class="brand-character__sliders">
+              <div
+                class="brand-character__slider brand-character__slider--expressive"
+              >
+                <img
+                  class="brand-character__track styleguide__image-desktop"
+                  src="../images/styleguide/character-track.png"
+                  alt=""
+                />
+                <img
+                  class="brand-character__track styleguide__image-mobile"
+                  src="../images/styleguide/mobile/character-track-1.svg"
+                  alt=""
+                />
+                <span
+                  class="brand-character__label brand-character__label--left"
+                  >сдержанный</span
+                >
+                <span
+                  class="brand-character__label brand-character__label--right"
+                  >экспрессивный</span
+                >
+                <img
+                  class="brand-character__thumb"
+                  src="../images/styleguide/character-thumb.png"
+                  alt=""
+                />
+              </div>
+              <div
+                class="brand-character__slider brand-character__slider--friendly"
+              >
+                <img
+                  class="brand-character__track styleguide__image-desktop"
+                  src="../images/styleguide/character-track.png"
+                  alt=""
+                />
+                <img
+                  class="brand-character__track styleguide__image-mobile"
+                  src="../images/styleguide/mobile/character-track-2.svg"
+                  alt=""
+                />
+                <span
+                  class="brand-character__label brand-character__label--left"
+                  >формальный</span
+                >
+                <span
+                  class="brand-character__label brand-character__label--right"
+                  >дружелюбный</span
+                >
+                <img
+                  class="brand-character__thumb"
+                  src="../images/styleguide/character-thumb.png"
+                  alt=""
+                />
+              </div>
+              <div
+                class="brand-character__slider brand-character__slider--experimental"
+              >
+                <img
+                  class="brand-character__track styleguide__image-desktop"
+                  src="../images/styleguide/character-track.png"
+                  alt=""
+                />
+                <img
+                  class="brand-character__track styleguide__image-mobile"
+                  src="../images/styleguide/mobile/character-track-3.svg"
+                  alt=""
+                />
+                <span
+                  class="brand-character__label brand-character__label--left"
+                  >консервативный</span
+                >
+                <span
+                  class="brand-character__label brand-character__label--right"
+                  >экспериментальный</span
+                >
+                <img
+                  class="brand-character__thumb"
+                  src="../images/styleguide/character-thumb.png"
+                  alt=""
+                />
+              </div>
+              <div
+                class="brand-character__slider brand-character__slider--ironic"
+              >
+                <img
+                  class="brand-character__track styleguide__image-desktop"
+                  src="../images/styleguide/character-track.png"
+                  alt=""
+                />
+                <img
+                  class="brand-character__track styleguide__image-mobile"
+                  src="../images/styleguide/mobile/character-track-4.svg"
+                  alt=""
+                />
+                <span
+                  class="brand-character__label brand-character__label--left"
+                  >серьёзный</span
+                >
+                <span
+                  class="brand-character__label brand-character__label--right"
+                  >ироничный</span
+                >
+                <img
+                  class="brand-character__thumb"
+                  src="../images/styleguide/character-thumb.png"
+                  alt=""
+                />
+              </div>
+              <div
+                class="brand-character__slider brand-character__slider--accessible"
+              >
+                <img
+                  class="brand-character__track styleguide__image-desktop"
+                  src="../images/styleguide/character-track.png"
+                  alt=""
+                />
+                <img
+                  class="brand-character__track styleguide__image-mobile"
+                  src="../images/styleguide/mobile/character-track-5.svg"
+                  alt=""
+                />
+                <span
+                  class="brand-character__label brand-character__label--left"
+                  >академический</span
+                >
+                <span
+                  class="brand-character__label brand-character__label--right"
+                  >доступный</span
+                >
+                <img
+                  class="brand-character__thumb"
+                  src="../images/styleguide/character-thumb.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+          <div class="styleguide__row brand-mission">
+            <h3 class="brand-mission__title">миссия</h3>
+            <p class="brand-mission__text">
+              Развивать
+              <mark
+                class="brand-mission__highlight brand-mission__highlight--magenta"
+                >культуру</mark
+              >
+              независимой
+              <mark
+                class="brand-mission__highlight brand-mission__highlight--magenta"
+                >авторской продукции,</mark
+              >
+              укрепляя ценность
+              <mark
+                class="brand-mission__highlight brand-mission__highlight--cyan"
+                >творческого труда</mark
+              >
+              и&nbsp;поддерживая художников в&nbsp;становлении
+              <mark
+                class="brand-mission__highlight brand-mission__highlight--yellow"
+                >собственного дела</mark
+              >
+            </p>
+          </div>
+          <div class="styleguide__row brand-values">
+            <h3 class="brand-values__title">ценности</h3>
+            <ul class="brand-values__list">
+              <li class="brand-values__item brand-values__item--cyan">
+                <img
+                  class="brand-values__frame styleguide__image-desktop"
+                  src="../images/styleguide/value-frame-1.svg"
+                  alt=""
+                />
+                <img
+                  class="brand-values__frame styleguide__image-mobile"
+                  src="../images/styleguide/mobile/value-frame-1.svg"
+                  alt=""
+                />
+                <span class="brand-values__label">Творческая свобода</span>
+              </li>
+              <li class="brand-values__item brand-values__item--magenta">
+                <img
+                  class="brand-values__frame styleguide__image-desktop"
+                  src="../images/styleguide/value-frame-2.svg"
+                  alt=""
+                />
+                <img
+                  class="brand-values__frame styleguide__image-mobile"
+                  src="../images/styleguide/mobile/value-frame-2.svg"
+                  alt=""
+                />
+                <span class="brand-values__label">Уважение к&nbsp;труду</span>
+              </li>
+              <li class="brand-values__item brand-values__item--yellow">
+                <img
+                  class="brand-values__frame styleguide__image-desktop"
+                  src="../images/styleguide/value-frame-3.svg"
+                  alt=""
+                />
+                <img
+                  class="brand-values__frame styleguide__image-mobile"
+                  src="../images/styleguide/mobile/value-frame-3.svg"
+                  alt=""
+                />
+                <span class="brand-values__label">Открытость</span>
+              </li>
+              <li class="brand-values__item brand-values__item--magenta">
+                <img
+                  class="brand-values__frame styleguide__image-desktop"
+                  src="../images/styleguide/value-frame-5.svg"
+                  alt=""
+                />
+                <img
+                  class="brand-values__frame styleguide__image-mobile"
+                  src="../images/styleguide/mobile/value-frame-5.svg"
+                  alt=""
+                />
+                <span class="brand-values__label">Независимость</span>
+              </li>
+              <li class="brand-values__item brand-values__item--cyan">
+                <img
+                  class="brand-values__frame styleguide__image-desktop"
+                  src="../images/styleguide/value-frame-4.svg"
+                  alt=""
+                />
+                <img
+                  class="brand-values__frame styleguide__image-mobile"
+                  src="../images/styleguide/mobile/value-frame-4.svg"
+                  alt=""
+                />
+                <span class="brand-values__label">Взаимоподдержка</span>
+              </li>
+            </ul>
+          </div>
+          <div class="styleguide__row brand-tone">
+            <h3 class="brand-tone__title">tov</h3>
+            <p class="brand-tone__text">
+              Говорим с&nbsp;авторами на&nbsp;равных, делимся
+              <mark class="brand-tone__highlight brand-tone__highlight--cyan"
+                >опытом</mark
+              >
+              и&nbsp;объясняем
+              <mark class="brand-tone__highlight brand-tone__highlight--magenta"
+                >сложные процессы</mark
+              >
+              простым языком. Поддерживаем
+              <mark class="brand-tone__highlight brand-tone__highlight--yellow"
+                >творческую самостоятельность</mark
+              >
+              и&nbsp;интерес к&nbsp;экспериментам
+            </p>
+          </div>
+        </section>
+        <section class="styleguide__section logo-system" id="logo">
+          <div class="styleguide__split">
+            <div class="styleguide__copy">
+              <h2 class="logo-system__title">логотип</h2>
+              <p class="logo-system__description">
+                Сочетание шрифта и&nbsp;диагональных полос, отсылающих
+                к&nbsp;печатному производству. Прямоугольная плашка напоминает
+                оттиск штампа, отражая связь медиа с&nbsp;воплощением творческих
+                идей в&nbsp;материальных объектах
+              </p>
+            </div>
+            <figure class="logo-system__construction">
+              <img
+                src="../images/styleguide/logo-construction.png"
+                alt="Построение логотипа наштамп и направляющие"
+              />
+              <figcaption class="logo-system__caption">
+                Menoe Grotesque Pro
+              </figcaption>
+            </figure>
+          </div>
+          <h3 class="logo-system__subtitle">вариации использования</h3>
+          <div class="logo-system__composition">
+            <img
+              class="logo-system__example"
+              src="../images/styleguide/logo-variant-1.png"
+              alt="Логотип на голубом фоне"
+            />
+            <img
+              class="logo-system__example"
+              src="../images/styleguide/logo-variant-2.png"
+              alt="Логотип на розовом фоне"
+            />
+            <img
+              class="logo-system__example"
+              src="../images/styleguide/logo-variant-3.png"
+              alt="Логотип на жёлтом фоне"
+            />
+            <img
+              class="logo-system__example"
+              src="../images/styleguide/logo-variant-4.png"
+              alt="Светлый логотип на тёмном фоне"
+            />
+          </div>
+          <h3 class="logo-system__subtitle logo-system__subtitle--incorrect">
+            нельзя использовать
+          </h3>
+          <div class="logo-system__composition">
+            <img
+              class="logo-system__example"
+              src="../images/styleguide/logo-incorrect-1.png"
+              alt="Нельзя менять пропорции логотипа"
+            />
+            <img
+              class="logo-system__example"
+              src="../images/styleguide/logo-incorrect-2.png"
+              alt="Нельзя поворачивать логотип"
+            />
+            <img
+              class="logo-system__example"
+              src="../images/styleguide/logo-incorrect-3.png"
+              alt="Нельзя добавлять лишние полосы"
+            />
+            <img
+              class="logo-system__example"
+              src="../images/styleguide/logo-incorrect-4.png"
+              alt="Нельзя убирать полосы"
+            />
+          </div>
+        </section>
+        <section class="styleguide__section palette" id="colors">
+          <div class="styleguide__copy">
+            <h2 class="palette__title">цвета</h2>
+            <h3 class="palette__subtitle">четыре краски и&nbsp;бумага</h3>
+            <p class="palette__description">
+              В&nbsp;основе фирменной палитры — цветовая модель CMYK,
+              используемая в&nbsp;полиграфии. Насыщенные голубой, розовый
+              и&nbsp;жёлтый создают выразительные акценты, а&nbsp;тёмный
+              и&nbsp;светлый оттенки формируют нейтральную основу, отсылая
+              к&nbsp;печатной краске и&nbsp;бумаге
+            </p>
+          </div>
+          <div class="palette__swatches">
+            <figure class="palette__swatch palette__swatch--cyan">
+              <figcaption class="palette__swatch-content">
+                <span class="palette__letter">C</span>
+                <span class="palette__hex">#0EAFFF</span>
+                <span class="palette__name">свежий тираж</span>
+              </figcaption>
+            </figure>
+            <figure class="palette__swatch palette__swatch--magenta">
+              <figcaption class="palette__swatch-content">
+                <span class="palette__letter">M</span>
+                <span class="palette__hex">#FF37A3</span>
+                <span class="palette__name">розовый шум</span>
+              </figcaption>
+            </figure>
+            <figure class="palette__swatch palette__swatch--yellow">
+              <figcaption class="palette__swatch-content">
+                <span class="palette__letter">Y</span>
+                <span class="palette__hex">#FFD534</span>
+                <span class="palette__name">жёлтый маркер</span>
+              </figcaption>
+            </figure>
+            <figure class="palette__swatch palette__swatch--black">
+              <figcaption class="palette__swatch-content">
+                <span class="palette__letter">K</span>
+                <span class="palette__hex">#2D2329</span>
+                <span class="palette__name">печатная краска</span>
+              </figcaption>
+            </figure>
+            <figure class="palette__swatch palette__swatch--paper">
+              <figcaption class="palette__swatch-content">
+                <span class="palette__letter">W</span>
+                <span class="palette__hex">#FFF6ED</span>
+                <span class="palette__name">чистый лист</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="styleguide__row color-combinations">
+            <h3 class="color-combinations__title">
+              допустимые<br />сочетания цветов
+            </h3>
+            <div class="color-combinations__samples">
+              <div
+                class="color-combinations__sample color-combinations__sample--cyan-ink"
+              >
+                Аа
+              </div>
+              <div
+                class="color-combinations__sample color-combinations__sample--magenta-ink"
+              >
+                Аа
+              </div>
+              <div
+                class="color-combinations__sample color-combinations__sample--yellow-ink"
+              >
+                Аа
+              </div>
+              <div
+                class="color-combinations__sample color-combinations__sample--ink-paper"
+              >
+                Аа
+              </div>
+              <div
+                class="color-combinations__sample color-combinations__sample--paper-ink"
+              >
+                Аа
+              </div>
+            </div>
+          </div>
+          <div class="styleguide__row color-combinations">
+            <h3
+              class="color-combinations__title color-combinations__title--incorrect"
+            >
+              недопустимые<br />сочетания цветов
+            </h3>
+            <div class="color-combinations__samples">
+              <div
+                class="color-combinations__sample color-combinations__sample--yellow-magenta"
+              >
+                Аа
+              </div>
+              <div
+                class="color-combinations__sample color-combinations__sample--cyan-magenta"
+              >
+                Аа
+              </div>
+              <div
+                class="color-combinations__sample color-combinations__sample--yellow-paper"
+              >
+                Аа
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="styleguide__section typography" id="typography">
+          <h2 class="typography__title">типографика</h2>
+          <div class="typography__specimen-frame">
+            <div class="typography__specimen">
+              <span class="typography__specimen-line">АаБбВвГгДдЕеЖж</span
+              ><span class="typography__specimen-line">1234567890</span
+              ><span class="typography__specimen-line">?!№%*#$~/</span>
+            </div>
+            <span class="typography__font-name">Menoe Grotesque Pro</span>
+          </div>
+          <div class="typography__scale-frame">
+            <div class="typography__scale-row">
+              <span class="typography__size"
+                ><span class="typography__size-desktop">&lt;h1&gt; / 86px</span
+                ><span class="typography__size-mobile"
+                  >&lt;h1&gt; / 40px</span
+                ></span
+              >
+              <span class="typography__example typography__example--h1"
+                >заголовок</span
+              >
+            </div>
+            <div class="typography__scale-row">
+              <span class="typography__size"
+                ><span class="typography__size-desktop">&lt;h2&gt; / 64px</span
+                ><span class="typography__size-mobile"
+                  >&lt;h2&gt; / 36px</span
+                ></span
+              >
+              <span class="typography__example typography__example--h2"
+                >заголовок</span
+              >
+            </div>
+            <div class="typography__scale-row">
+              <span class="typography__size"
+                ><span class="typography__size-desktop">&lt;h3&gt; / 48px</span
+                ><span class="typography__size-mobile"
+                  >&lt;h3&gt; / 27px</span
+                ></span
+              >
+              <span class="typography__example typography__example--h3"
+                >подзаголовок</span
+              >
+            </div>
+            <div class="typography__scale-row">
+              <span class="typography__size"
+                ><span class="typography__size-desktop">&lt;h4&gt; / 36px</span
+                ><span class="typography__size-mobile"
+                  >&lt;h4&gt; / 22px</span
+                ></span
+              >
+              <span class="typography__example typography__example--h4"
+                >подзаголовок</span
+              >
+            </div>
+            <div class="typography__scale-row">
+              <span class="typography__size"
+                ><span class="typography__size-desktop">&lt;p&gt; / 24px</span
+                ><span class="typography__size-mobile"
+                  >&lt;p&gt; / 18px</span
+                ></span
+              >
+              <span class="typography__example typography__example--text"
+                >основной текст</span
+              >
+            </div>
+            <div class="typography__scale-row">
+              <span class="typography__size"
+                ><span class="typography__size-desktop">&lt;p&gt; / 20px</span
+                ><span class="typography__size-mobile"
+                  >&lt;p&gt; / 16px</span
+                ></span
+              >
+              <span class="typography__example typography__example--small"
+                >маленький текст в&nbsp;футере</span
+              >
+            </div>
+          </div>
+        </section>
+        <section class="styleguide__section graphics" id="graphics">
+          <div class="styleguide__copy">
+            <h2 class="graphics__title">графика</h2>
+            <p class="graphics__description">
+              Графический язык медиа строится на&nbsp;деталях печатного
+              производства: растрах, технических метках и&nbsp;следах нанесения
+              краски
+            </p>
+          </div>
+          <div class="styleguide__row graphics__row">
+            <h3 class="graphics__subtitle">паттерны</h3>
+            <div class="graphics__samples graphics__patterns">
+              <img
+                class="graphics__pattern graphics__pattern--texture-magenta"
+                src="../images/styleguide/pattern-texture-magenta.png"
+                alt=""
+              />
+              <img
+                class="graphics__pattern graphics__pattern--texture-cyan"
+                src="../images/styleguide/pattern-texture-cyan.png"
+                alt=""
+              />
+              <img
+                class="graphics__pattern graphics__pattern--texture-yellow"
+                src="../images/styleguide/pattern-texture-yellow.png"
+                alt=""
+              />
+              <img
+                class="graphics__pattern graphics__pattern--texture-black"
+                src="../images/styleguide/pattern-texture-black.png"
+                alt=""
+              />
+              <img
+                class="graphics__pattern graphics__pattern--texture-paper"
+                src="../images/styleguide/pattern-texture-paper.png"
+                alt=""
+              />
+              <img
+                class="graphics__pattern graphics__pattern--diagonal"
+                src="../images/styleguide/pattern-diagonal.png"
+                alt=""
+              />
+              <img
+                class="graphics__pattern graphics__pattern--checker-magenta"
+                src="../images/styleguide/pattern-checker-magenta.png"
+                alt=""
+              />
+              <img
+                class="graphics__pattern graphics__pattern--checker-cyan"
+                src="../images/styleguide/pattern-checker-cyan.png"
+                alt=""
+              />
+              <img
+                class="graphics__pattern graphics__pattern--checker-yellow"
+                src="../images/styleguide/pattern-checker-yellow.png"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="styleguide__row graphics__row">
+            <h3 class="graphics__subtitle">метки</h3>
+            <div class="graphics__samples">
+              <div
+                class="graphics__mark-sample graphics__mark-sample--arrow-primary"
+              >
+                <img
+                  class="graphics__mark styleguide__image-desktop"
+                  src="../images/styleguide/mark-arrow-primary.svg"
+                  alt=""
+                />
+                <img
+                  class="graphics__mark styleguide__image-mobile"
+                  src="../images/styleguide/mobile/mark-arrow-primary.svg"
+                  alt=""
+                />
+              </div>
+              <div
+                class="graphics__mark-sample graphics__mark-sample--corners-primary"
+              >
+                <img
+                  class="graphics__mark styleguide__image-desktop"
+                  src="../images/styleguide/mark-corners-primary.svg"
+                  alt=""
+                />
+                <img
+                  class="graphics__mark styleguide__image-mobile"
+                  src="../images/styleguide/mobile/mark-corners-primary.svg"
+                  alt=""
+                />
+              </div>
+              <div
+                class="graphics__mark-sample graphics__mark-sample--target-primary"
+              >
+                <img
+                  class="graphics__mark styleguide__image-desktop"
+                  src="../images/styleguide/mark-target-primary.svg"
+                  alt=""
+                />
+                <img
+                  class="graphics__mark styleguide__image-mobile"
+                  src="../images/styleguide/mobile/mark-target-primary.svg"
+                  alt=""
+                />
+              </div>
+              <div
+                class="graphics__mark-sample graphics__mark-sample--arrow-secondary"
+              >
+                <img
+                  class="graphics__mark styleguide__image-desktop"
+                  src="../images/styleguide/mark-arrow-secondary.svg"
+                  alt=""
+                />
+                <img
+                  class="graphics__mark styleguide__image-mobile"
+                  src="../images/styleguide/mobile/mark-arrow-secondary.svg"
+                  alt=""
+                />
+              </div>
+              <div
+                class="graphics__mark-sample graphics__mark-sample--corners-secondary"
+              >
+                <img
+                  class="graphics__mark styleguide__image-desktop"
+                  src="../images/styleguide/mark-corners-secondary.svg"
+                  alt=""
+                />
+                <img
+                  class="graphics__mark styleguide__image-mobile"
+                  src="../images/styleguide/mobile/mark-corners-secondary.svg"
+                  alt=""
+                />
+              </div>
+              <div
+                class="graphics__mark-sample graphics__mark-sample--target-secondary"
+              >
+                <img
+                  class="graphics__mark styleguide__image-desktop"
+                  src="../images/styleguide/mark-target-secondary.svg"
+                  alt=""
+                />
+                <img
+                  class="graphics__mark styleguide__image-mobile"
+                  src="../images/styleguide/mobile/mark-target-secondary.svg"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+          <div class="styleguide__row graphics__row">
+            <div class="styleguide__copy">
+              <h3 class="graphics__subtitle">следы краски</h3>
+              <span class="graphics__caption">gradient linear</span>
+            </div>
+            <img
+              class="graphics__paint-trails styleguide__image-desktop"
+              src="../images/styleguide/paint-trails.svg"
+              alt=""
+            />
+            <img
+              class="graphics__paint-trails styleguide__image-mobile"
+              src="../images/styleguide/mobile/paint-trails.svg"
+              alt=""
+            />
+          </div>
+          <div class="styleguide__row graphics__row">
+            <div class="styleguide__copy">
+              <h3 class="graphics__subtitle">градиенты</h3>
+              <span class="graphics__caption">gradient linear</span>
+            </div>
+            <div class="graphics__samples">
+              <div class="graphics__gradient graphics__gradient--magenta"></div>
+              <div class="graphics__gradient graphics__gradient--cyan"></div>
+              <div class="graphics__gradient graphics__gradient--yellow"></div>
+            </div>
+          </div>
+        </section>
 
-    <main class="page__content styleguide__content" id="main-content">
-      <h1>Стайлгайд</h1>
-      <!-- Здесь будет макет стайлгайда. -->
-    </main>
-
+        <section class="styleguide__section photo-style" id="photo">
+          <div class="styleguide__copy">
+            <h2 class="photo-style__title">фотостиль</h2>
+            <p class="photo-style__description">
+              Стиль изображений вдохновлён эстетикой печатного производства.
+              Растровая текстура, тонирование в&nbsp;фирменные цвета
+              и&nbsp;наложение графических элементов придают фотографиям
+              характер печатного оттиска.
+            </p>
+          </div>
+          <div class="photo-style__layout">
+            <div class="photo-style__tabs">
+              <button
+                type="button"
+                class="photo-style__button photo-style__button--original photo-style__button--active"
+              >
+                <img
+                  class="photo-style__button-background styleguide__image-desktop"
+                  src="../images/styleguide/photo-button-original.svg"
+                  alt=""
+                />
+                <img
+                  class="photo-style__button-background styleguide__image-mobile"
+                  src="../images/styleguide/mobile/photo-button-original.svg"
+                  alt=""
+                />
+                <span class="photo-style__button-label">изображение</span>
+              </button>
+              <button
+                type="button"
+                class="photo-style__button photo-style__button--contrast"
+              >
+                <img
+                  class="photo-style__button-background styleguide__image-desktop"
+                  src="../images/styleguide/photo-button-contrast.svg"
+                  alt=""
+                />
+                <img
+                  class="photo-style__button-background styleguide__image-mobile"
+                  src="../images/styleguide/mobile/photo-button-contrast.svg"
+                  alt=""
+                />
+                <span class="photo-style__button-label">контраст</span>
+              </button>
+              <button
+                type="button"
+                class="photo-style__button photo-style__button--tinted"
+              >
+                <img
+                  class="photo-style__button-background styleguide__image-desktop"
+                  src="../images/styleguide/photo-button-tinted.svg"
+                  alt=""
+                />
+                <img
+                  class="photo-style__button-background styleguide__image-mobile"
+                  src="../images/styleguide/mobile/photo-button-tinted.svg"
+                  alt=""
+                />
+                <span class="photo-style__button-label">тонирование</span>
+              </button>
+              <button
+                type="button"
+                class="photo-style__button photo-style__button--overlay"
+              >
+                <img
+                  class="photo-style__button-background styleguide__image-desktop"
+                  src="../images/styleguide/photo-button-overlay.svg"
+                  alt=""
+                />
+                <img
+                  class="photo-style__button-background styleguide__image-mobile"
+                  src="../images/styleguide/mobile/photo-button-overlay.svg"
+                  alt=""
+                />
+                <span class="photo-style__button-label">наложение</span>
+              </button>
+            </div>
+            <figure class="photo-style__preview">
+              <img
+                class="photo-style__image"
+                id="photo-image"
+                src="../images/styleguide/photo-original.webp"
+                alt="Исходное изображение"
+              />
+            </figure>
+          </div>
+        </section>
+        <section class="styleguide__section ui-kit" id="ui-kit">
+          <h2 class="ui-kit__title">ui-kit</h2>
+          <div class="styleguide__two-col">
+            <div class="styleguide__stack">
+              <h3 class="ui-kit__subtitle">навигация</h3>
+              <div class="ui-kit__navigation-frame">
+                <div>
+                  <span class="navigation__link">маркеты</span>
+                  <small class="ui-kit__state-label">default</small>
+                </div>
+                <div>
+                  <span class="navigation__link navigation__link--hover"
+                    >маркеты</span
+                  >
+                  <small class="ui-kit__state-label">hover</small>
+                </div>
+                <div>
+                  <span class="navigation__link navigation__link--selected"
+                    >маркеты</span
+                  >
+                  <small class="ui-kit__state-label">selected</small>
+                </div>
+              </div>
+            </div>
+            <div class="styleguide__stack">
+              <h3 class="ui-kit__subtitle">фильтры</h3>
+              <div class="ui-kit__filters-frame">
+                <div>
+                  <button class="filter" type="button">создание</button>
+                  <small class="ui-kit__state-label">default</small>
+                </div>
+                <div>
+                  <button class="filter filter--hover" type="button">
+                    создание
+                  </button>
+                  <small class="ui-kit__state-label">hover</small>
+                </div>
+                <div>
+                  <button class="filter filter--selected" type="button">
+                    создание
+                  </button>
+                  <small class="ui-kit__state-label">selected</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="styleguide__stack">
+            <h3 class="ui-kit__subtitle">кнопки</h3>
+            <div class="ui-kit__buttons-frame">
+              <div class="ui-kit__button-row">
+                <button
+                  type="button"
+                  class="button button--print button--default"
+                >
+                  <span class="button__label">узнать ещё</span>
+                </button>
+                <small class="ui-kit__state-label">default</small>
+              </div>
+              <div class="ui-kit__button-row">
+                <button
+                  type="button"
+                  class="button button--print button--hover"
+                >
+                  <span class="button__label">узнать ещё</span>
+                </button>
+                <small class="ui-kit__state-label">hover</small>
+              </div>
+              <div class="ui-kit__button-row">
+                <button
+                  type="button"
+                  class="button button--print button--pressed"
+                >
+                  <span class="button__label">узнать ещё</span>
+                </button>
+                <small class="ui-kit__state-label">pressed</small>
+              </div>
+              <div class="ui-kit__button-row">
+                <button
+                  type="button"
+                  class="button button--print button--disabled"
+                  disabled
+                >
+                  <span class="button__label">узнать ещё</span>
+                </button>
+                <small class="ui-kit__state-label">disabled</small>
+              </div>
+              <span class="ui-kit__caption">цветовые вариации</span>
+              <div class="styleguide__two-col">
+                <button
+                  type="button"
+                  class="button button--print button--magenta"
+                >
+                  <span class="button__label">узнать ещё</span>
+                </button>
+                <button
+                  type="button"
+                  class="button button--print button--yellow"
+                >
+                  <span class="button__label">узнать ещё</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="styleguide__stack">
+            <h3 class="ui-kit__subtitle">карточки</h3>
+            <div class="ui-kit__cards-frame styleguide__two-col">
+              <div class="styleguide__stack">
+                <small class="ui-kit__state-label">default</small>
+                <article class="article-card article-card--default">
+                  <small class="article-card__filter">фильтр</small>
+                  <h4 class="article-card__title">Название</h4>
+                  <div class="article-card__gradient"></div>
+                </article>
+              </div>
+              <div class="styleguide__stack">
+                <small class="ui-kit__state-label">hover</small>
+                <article class="article-card article-card--hover">
+                  <small class="article-card__filter">фильтр</small>
+                  <h4 class="article-card__title">Название</h4>
+                  <div class="article-card__gradient"></div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="styleguide__stack">
+            <h3 class="ui-kit__subtitle">иконки и&nbsp;курсор</h3>
+            <div class="styleguide__two-col">
+              <div class="ui-kit__social-frame">
+                <img
+                  class="social-link social-link--vk-default styleguide__image-desktop"
+                  src="../images/styleguide/icon-vk-default.svg"
+                  alt="ВКонтакте, default"
+                />
+                <img
+                  class="social-link social-link--vk-default styleguide__image-mobile"
+                  src="../images/styleguide/mobile/icon-vk-default.svg"
+                  alt="ВКонтакте, default"
+                />
+                <img
+                  class="social-link social-link--telegram-default styleguide__image-desktop"
+                  src="../images/styleguide/icon-telegram-default.svg"
+                  alt="Telegram, default"
+                />
+                <img
+                  class="social-link social-link--telegram-default styleguide__image-mobile"
+                  src="../images/styleguide/mobile/icon-telegram-default.svg"
+                  alt="Telegram, default"
+                />
+                <img
+                  class="social-link social-link--vk-hover styleguide__image-desktop"
+                  src="../images/styleguide/icon-vk-hover.svg"
+                  alt="ВКонтакте, hover"
+                />
+                <img
+                  class="social-link social-link--vk-hover styleguide__image-mobile"
+                  src="../images/styleguide/mobile/icon-vk-hover.svg"
+                  alt="ВКонтакте, hover"
+                />
+                <img
+                  class="social-link social-link--telegram-hover styleguide__image-desktop"
+                  src="../images/styleguide/icon-telegram-hover.svg"
+                  alt="Telegram, hover"
+                />
+                <img
+                  class="social-link social-link--telegram-hover styleguide__image-mobile"
+                  src="../images/styleguide/mobile/icon-telegram-hover.svg"
+                  alt="Telegram, hover"
+                />
+              </div>
+              <div class="ui-kit__cursor-frame">
+                <div>
+                  <img
+                    class="cursor cursor--default styleguide__image-desktop"
+                    src="../images/styleguide/cursor-default.svg"
+                    alt=""
+                  />
+                  <img
+                    class="cursor cursor--default styleguide__image-mobile"
+                    src="../images/styleguide/mobile/cursor-default.svg"
+                    alt=""
+                  />
+                  <small class="ui-kit__state-label">default</small>
+                </div>
+                <div>
+                  <img
+                    class="cursor cursor--pointer styleguide__image-desktop"
+                    src="../images/styleguide/cursor-pointer.svg"
+                    alt=""
+                  />
+                  <img
+                    class="cursor cursor--pointer styleguide__image-mobile"
+                    src="../images/styleguide/mobile/cursor-pointer.svg"
+                    alt=""
+                  />
+                  <small class="ui-kit__state-label">pointer</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="styleguide__section layout-grid" id="grid">
+          <h2 class="layout-grid__title">сетка</h2>
+          <h3 class="layout-grid__subtitle">desktop</h3>
+          <figure class="layout-grid__figure">
+            <div class="layout-grid__dimension-line">
+              <span>1440px</span>
+            </div>
+            <div class="layout-grid__diagram layout-grid__diagram--desktop">
+              <span class="layout-grid__margin"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__column"></span
+              ><span class="layout-grid__margin"></span>
+            </div>
+            <figcaption class="layout-grid__caption">
+              <span>поля 48px</span>
+              <span>12 колонок · 89,1px</span>
+              <span>межколонник 25px</span>
+            </figcaption>
+          </figure>
+          <h3 class="layout-grid__subtitle">mobile</h3>
+          <figure class="layout-grid__figure layout-grid__figure--mobile">
+            <div class="layout-grid__dimension-line">
+              <span>390px</span>
+            </div>
+            <div class="layout-grid__diagram layout-grid__diagram--mobile">
+              <span class="layout-grid__margin"> </span>
+              <span class="layout-grid__column"> </span>
+              <span class="layout-grid__column"> </span>
+              <span class="layout-grid__column"> </span>
+              <span class="layout-grid__column"> </span>
+              <span class="layout-grid__margin"> </span>
+            </div>
+            <figcaption class="layout-grid__caption">
+              <span>поля 18px</span>
+              <span>4 колонки · 79,5px</span>
+              <span>межколонник 12px</span>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="styleguide__section brand-assets" id="carriers">
+          <h2 class="brand-assets__title">носители</h2>
+          <!-- носители -->
+        </section>
+      </main>
+    </div>
     <footer class="footer">
-      <a href="styleguide.html" aria-current="page">Стайлгайд</a>
-    </footer>
+      <div class="footer__decoration footer__decoration--cyan"></div>
+      <div class="footer__decoration footer__decoration--yellow"></div>
+      <div class="footer__decoration footer__decoration--magenta"></div>
 
+      <nav class="footer__nav">
+        <a class="footer__link" href="about.html">о&nbsp;нас</a>
+        <a class="footer__link" href="creation.html">создание</a>
+        <a class="footer__link" href="sales.html">продажи</a>
+        <a class="footer__link" href="markets.html">маркеты</a>
+        <a class="footer__link" href="handbook.html">справочник</a>
+        <a class="footer__link" href="styleguide.html">стайлгайд</a>
+      </nav>
+
+      <form
+        class="footer__form"
+        action="https://formspree.io/f/xoejnobb"
+        method="post"
+      >
+        <h2 class="footer__title">
+          <span class="footer__title-line"
+            ><span>узнавайте</span> об&nbsp;обновлениях</span
+          ><span class="footer__title-line">как только они появились</span>
+        </h2>
+        <div class="footer__form-fields">
+          <label class="footer__label" for="updates-email"
+            >Электронная почта</label
+          >
+          <input
+            class="footer__input"
+            id="updates-email"
+            name="email"
+            type="email"
+            placeholder="Введи свой e-mail"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+          <button class="footer__submit" type="submit">
+            <span class="footer__submit-text">Отправить</span
+            ><span class="footer__submit-stripes"></span>
+          </button>
+        </div>
+        <p class="footer__status" role="status"></p>
+      </form>
+
+      <div class="footer__socials">
+        <a
+          class="footer__social-link footer__social-link--vk"
+          href="https://vk.ru/club242082911"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="ВКонтакте"
+        ></a>
+        <a
+          class="footer__social-link footer__social-link--telegram"
+          href="https://t.me/stuck_media"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Telegram"
+        ></a>
+      </div>
+
+      <div class="footer__credits">
+        <p class="footer__school">hse art and design school</p>
+        <p class="footer__team">
+          Космачёва Анна, Никифоров Николай, Драчева Мария
+        </p>
+        <p class="footer__teachers">Загуменкова Софья Комкова Анна</p>
+      </div>
+    </footer>
     <script type="module" src="../javascripts/styleguide.js"></script>
   </body>
 </html>
