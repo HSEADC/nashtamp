@@ -3,16 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title></title>
+    <title>О нас</title>
   </head>
-  <body>
-    <h1>О нас</h1>
-    <ul>
-      <li><a href="../index.html">главная</a></li>
-      <li><a href="articles.html">статьи</a></li>
-      <li><a href="dictionary.html">словарь</a></li>
-      <li><a href="guides.html">гайды</a></li>
-      <li><a href="about.html">о нас</a></li>
-    </ul>
+  <body class="page page--about">
+    <header class="header">
+      <a class="header__logo" href="../index.html">
+        <img src="../images/logo.svg" alt="наштамп" />
+      </a>
+      <button
+        class="header__burger"
+        id="burger"
+        type="button"
+        title="Меню"
+      ></button>
+      <nav class="header__nav">
+        <a class="header__link" href="../index.html">Главная</a>
+        <a class="header__link header__link--active" href="about.html"
+          >О&nbsp;нас</a
+        >
+        <a class="header__link" href="creation.html">Создание</a>
+        <a class="header__link" href="sales.html">Продажи</a>
+        <a class="header__link" href="markets.html">Маркеты</a>
+        <a class="header__link" href="handbook.html">Справочник</a>
+      </nav>
+    </header>
+
+    <main class="page__content">
+      <h1>О нас</h1>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__decoration footer__decoration--cyan"></div>
+      <div class="footer__decoration footer__decoration--yellow"></div>
+      <div class="footer__decoration footer__decoration--magenta"></div>
+
+      <nav class="footer__nav">
+        <a class="footer__link" href="about.html">о&nbsp;нас</a>
+        <a class="footer__link" href="creation.html">создание</a>
+        <a class="footer__link" href="sales.html">продажи</a>
+        <a class="footer__link" href="markets.html">маркеты</a>
+        <a class="footer__link" href="handbook.html">справочник</a>
+        <a class="footer__link" href="styleguide.html">стайлгайд</a>
+      </nav>
+
+      <form
+        class="footer__form"
+        action="https://formspree.io/f/xoejnobb"
+        method="post"
+      >
+        <h2 class="footer__title">
+          <span class="footer__title-line"
+            ><span>узнавайте</span> об&nbsp;обновлениях</span
+          ><span class="footer__title-line">как только они появились</span>
+        </h2>
+        <div class="footer__form-fields">
+          <label class="footer__label" for="updates-email"
+            >Электронная почта</label
+          >
+          <input
+            class="footer__input"
+            id="updates-email"
+            name="email"
+            type="email"
+            placeholder="Введи свой e-mail"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+          <button class="footer__submit" type="submit">
+            <span class="footer__submit-text">Отправить</span
+            ><span class="footer__submit-stripes"></span>
+          </button>
+        </div>
+        <p class="footer__status" role="status"></p>
+      </form>
+
+      <div class="footer__socials">
+        <a
+          class="footer__social-link footer__social-link--vk"
+          href="https://vk.ru/club242082911"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="ВКонтакте"
+        ></a>
+        <a
+          class="footer__social-link footer__social-link--telegram"
+          href="https://t.me/stuck_media"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Telegram"
+        ></a>
+      </div>
+
+      <div class="footer__credits">
+        <p class="footer__school">hse art and design school</p>
+        <p class="footer__team">
+          Космачёва Анна, Никифоров Николай, Драчева Мария
+        </p>
+        <p class="footer__teachers">Загуменкова Софья<br />Комкова Анна</p>
+      </div>
+    </footer>
+
+    <script type="module" src="../javascripts/about.js"></script>
   </body>
 </html>

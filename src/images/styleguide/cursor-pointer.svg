@@ -1,0 +1,30 @@
+<svg width="65" height="66" viewBox="0 0 65 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="cursor--pointer">
+<g id="cursor__crosshair" filter="url(#filter0_g_7408_1033)">
+<path d="M32.437 64.3281V53.7043M1.0061 32.6681H10.7772M32.4365 1.00781V11.6316M63.8674 32.6679H54.0963" stroke-width="6" stroke="#2D2329"/>
+</g>
+<g id="cursor__center" filter="url(#filter1_g_7408_1033)">
+<path d="M41.6897 32.667C41.6897 37.7772 37.547 41.9199 32.4368 41.9199C27.3265 41.9199 23.1838 37.7772 23.1838 32.667C23.1838 27.5567 27.3265 23.4141 32.4368 23.4141C37.547 23.4141 41.6897 27.5567 41.6897 32.667ZM27.0228 32.667C27.0228 35.6571 29.4467 38.081 32.4368 38.081C35.4268 38.081 37.8508 35.6571 37.8508 32.667C37.8508 29.6769 35.4268 27.253 32.4368 27.253C29.4467 27.253 27.0228 29.6769 27.0228 32.667Z" fill="#2D2329"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_g_7408_1033" x="3.31402e-05" y="0.00174212" width="64.8735" height="65.3325" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.26157006621360779 0.26157006621360779" numOctaves="3" seed="3291" />
+<feDisplacementMap in="shape" scale="2.0121407508850098" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_7408_1033">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<filter id="filter1_g_7408_1033" x="22.1778" y="22.408" width="20.518" height="20.52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.26157006621360779 0.26157006621360779" numOctaves="3" seed="3291" />
+<feDisplacementMap in="shape" scale="2.0121407508850098" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_7408_1033">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,21 @@
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="graphics__mark--target-secondary" filter="url(#filter0_g_7431_263)">
+<g id="graphics__target-group">
+<path id="graphics__target-line--horizontal" d="M59.3174 29.8125L0.317307 29.8125" stroke-width="1.90323" stroke="#2D2329"/>
+<path id="graphics__target-line--vertical" d="M29.8203 59.3203L29.8203 0.320236" stroke-width="1.90323" stroke="#2D2329"/>
+<circle id="graphics__target-center" cx="29.8135" cy="29.8165" r="8.76958" fill="#2D2329"/>
+<circle id="graphics__target-ring" cx="29.8185" cy="29.8266" r="14.2265" stroke-width="1.90323" stroke="#2D2329"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_g_7431_263" x="5.64456e-05" y="0.0031082" width="59.6345" height="59.6344" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.8296164870262146 0.8296164870262146" numOctaves="3" seed="3291" />
+<feDisplacementMap in="shape" scale="0.63440859317779541" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_7431_263">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

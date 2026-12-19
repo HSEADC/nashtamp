@@ -3,31 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>главная</title>
+    <title>Главная</title>
   </head>
-  <body class="index">
-    <h1>Заглушка</h1>
-    <!-- шпаргалка по навигации -->
-    <!-- <h1>главная</h1>
+  <body class="page page--home">
+    <header class="header">
+      <a class="header__logo" href="index.html">
+        <img src="images/logo.svg" alt="наштамп" />
+      </a>
+      <button class="header__burger" id="burger" type="button" title="Меню"></button>
+      <nav class="header__nav">
+        <a class="header__link header__link--active" href="index.html">Главная</a>
+        <a class="header__link" href="pages/about.html">О&nbsp;нас</a>
+        <a class="header__link" href="pages/creation.html">Создание</a>
+        <a class="header__link" href="pages/sales.html">Продажи</a>
+        <a class="header__link" href="pages/markets.html">Маркеты</a>
+        <a class="header__link" href="pages/handbook.html">Справочник</a>
+      </nav>
+    </header>
 
-    <h2>разделы</h2>
-    <ul>
-      <li><a href="pages/articles.html">статьи</a></li>
-      <li><a href="pages/dictionary.html">словарь</a></li>
-      <li><a href="pages/tests.html">тесты</a></li>
-    </ul> -->
+    <main class="page__content">
+      <h1>Главная</h1>
+      <p>Медиа о&nbsp;том, как создавать авторские вещи и&nbsp;развивать своё творческое дело.</p>
+    </main>
 
-    <form action="https://formspree.io/f/xkjgepnj" method="POST">
-      <label>
-        Your email:
-        <input type="email" name="email" />
-      </label>
-      <label>
-        Your message:
-        <textarea name="message"></textarea>
-      </label>
-      <!-- your other form fields go here -->
-      <button type="submit">Send</button>
-    </form>
+    <footer class="footer">
+      <div class="footer__decoration footer__decoration--cyan"></div>
+      <div class="footer__decoration footer__decoration--yellow"></div>
+      <div class="footer__decoration footer__decoration--magenta"></div>
+
+      <nav class="footer__nav">
+        <a class="footer__link" href="pages/about.html">о&nbsp;нас</a>
+        <a class="footer__link" href="pages/creation.html">создание</a>
+        <a class="footer__link" href="pages/sales.html">продажи</a>
+        <a class="footer__link" href="pages/markets.html">маркеты</a>
+        <a class="footer__link" href="pages/handbook.html">справочник</a>
+        <a class="footer__link" href="pages/styleguide.html">стайлгайд</a>
+      </nav>
+
+      <form class="footer__form" action="https://formspree.io/f/xoejnobb" method="post">
+        <h2 class="footer__title"><span class="footer__title-line"><span>узнавайте</span> об&nbsp;обновлениях</span><span class="footer__title-line">как только они появились</span></h2>
+        <div class="footer__form-fields">
+          <label class="footer__label" for="updates-email">Электронная почта</label>
+          <input class="footer__input" id="updates-email" name="email" type="email" placeholder="Введи свой e-mail" autocomplete="email" maxlength="254" required />
+          <button class="footer__submit" type="submit"><span class="footer__submit-text">Отправить</span><span class="footer__submit-stripes"></span></button>
+        </div>
+        <p class="footer__status" role="status"></p>
+      </form>
+
+      <div class="footer__socials">
+        <a class="footer__social-link footer__social-link--vk" href="https://vk.ru/club242082911" target="_blank" rel="noopener noreferrer" title="ВКонтакте"></a>
+        <a class="footer__social-link footer__social-link--telegram" href="https://t.me/stuck_media" target="_blank" rel="noopener noreferrer" title="Telegram"></a>
+      </div>
+
+      <div class="footer__credits">
+        <p class="footer__school">hse art and design school</p>
+        <p class="footer__team">Космачёва Анна, Никифоров Николай, Драчева Мария</p>
+        <p class="footer__teachers">Загуменкова Софья<br />Комкова Анна</p>
+      </div>
+    </footer>
+
+    <script type="module" src="javascripts/index.js"></script>
   </body>
 </html>
