@@ -27,7 +27,7 @@
 }
 
 .brand-character__slider--experimental {
-  --target: 51%;
+  --target: 47%;
 }
 
 .brand-character__slider--ironic {
@@ -73,16 +73,6 @@
   transform: translateY(-18rem);
 }
 
-/* фотостиль */
-.photo-style__button {
-  transition: transform 0.2s ease;
-}
-
-.photo-style__button:hover,
-.photo-style__button--active {
-  transform: translateX(var(--photo-shift, 6rem));
-}
-
 /* карточки */
 .article-card {
   transition: color 0.2s, border-color 0.2s;
@@ -99,7 +89,6 @@
   .brand-values__item,
   .brand-values__item::before,
   .palette__swatch,
-  .photo-style__button,
   .styleguide-nav__link,
   .styleguide-nav__link::before,
   .article-card {
