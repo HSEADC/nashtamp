@@ -1,5 +1,306 @@
-/* стили страницы главная */
-.page--home .page__content p {
-  margin-top: 24rem;
-  max-width: 640rem;
+/* полоса прокрутки страницы */
+.home--scrollable {
+  --home-scroll-width: calc(100vw * 24.87 / 1440);
+  scrollbar-width: none;
+}
+
+.home--scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.home__scrollbar {
+  display: none;
+}
+
+.home--scrollable .home__scrollbar {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 1;
+  display: block;
+  width: var(--home-scroll-width);
+  pointer-events: none;
+}
+
+.home__thumb {
+  height: 40%;
+  background: linear-gradient(to left, #ed008c -13.6%, transparent);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.home__thumb:active {
+  cursor: grabbing;
+}
+
+/* Единая текстура поверх страницы и полосы прокрутки */
+.page--home {
+  position: relative;
+  isolation: isolate;
+}
+
+.page--home > .footer {
+  z-index: 2;
+}
+
+.page--home::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../images/about/paper-texture.png')
+    center calc(var(--paper-top, 0px) - 137rem) / 1490rem 1000rem repeat-y;
+  mix-blend-mode: color-burn;
+  opacity: 0.25;
+  --paper-edge: calc(100% - var(--home-scroll-width, 0px));
+  clip-path: polygon(
+    0 var(--paper-top), var(--paper-edge) var(--paper-top),
+    var(--paper-edge) 0, 100% 0, 100% 100%,
+    var(--paper-edge) 100%, var(--paper-edge) var(--paper-bottom),
+    0 var(--paper-bottom)
+  );
+}
+
+/* первые три экрана главной */
+.page--home .page__content {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 55rem;
+  background-color: #fcf4ff;
+}
+
+.page--home .page__content :is(h1, h2, p) {
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-box: trim-both cap alphabetic;
+}
+
+/* первый экран */
+.home__hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 791rem;
+  padding-top: 251rem;
+  text-align: center;
+}
+
+.home__hero::before,
+.home__hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home__hero::before {
+  z-index: 0;
+  inset: 69rem -1rem auto;
+  height: 529rem;
+  background:
+    url('../images/main/FrameTopLeft.svg') left top,
+    url('../images/main/FrameTopRight.svg') right top,
+    url('../images/main/FrameBottomLeft.svg') left bottom,
+    url('../images/main/FrameBottomRight.svg') right bottom;
+  background-size: 35rem 36rem;
+  background-repeat: no-repeat;
+}
+
+.home__hero::after {
+  inset: -92rem -55rem 0;
+  background:
+    url('../images/main/BlueSquares.svg') 1184rem 224rem / 67rem 67rem,
+    url('../images/main/PinkSquares.svg') 54rem 550rem / 67rem 67rem,
+    url('../images/main/Arrows.svg') 1270rem 405rem / 80rem 95rem,
+    url('../images/main/YellowGradients.svg') 0 607rem / 340rem 69rem;
+  background-repeat: no-repeat;
+}
+
+.home__hero h1 {
+  font-size: var(--size-h2);
+}
+
+.home__hero h1::before,
+.home__hero h1::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+}
+
+.home__hero h1::before {
+  left: -127rem;
+  top: -174rem;
+  width: 256rem;
+  height: 504rem;
+  background: url('../images/main/OverlappingCircles.svg#svgView(viewBox(-55,-48,218,429))') center / contain no-repeat;
+  opacity: 0.25;
+}
+
+.home__hero h1::after {
+  left: 807rem;
+  top: 306rem;
+  width: 272rem;
+  height: 54rem;
+  background: url('../images/main/YellowTrail.svg') center / contain no-repeat;
+}
+
+.home__title,
+.home__tagline {
+  display: block;
+  max-width: 940rem;
+  margin-inline: auto;
+  text-box: trim-both cap alphabetic;
+}
+
+.home__tagline {
+  max-width: 496rem;
+  margin-top: 50rem;
+  font-size: var(--size-h4);
+}
+
+/* высота секций учитывает место под карточки и кнопки */
+.home__creation {
+  min-height: 650rem;
+}
+
+.home__sales {
+  display: grid;
+  grid-template-columns: 1fr 377rem;
+  align-items: start;
+  min-height: 529rem;
+  margin-top: 140rem;
+}
+
+.home__creation h2,
+.home__sales h2 {
+  position: relative;
+  isolation: isolate;
+  font-size: var(--size-h3);
+}
+
+.home__creation h2::before,
+.home__sales h2::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 13rem;
+  left: -3rem;
+  height: 41rem;
+}
+
+.home__creation h2::before {
+  width: 509rem;
+  background: url('../images/main/BlueGradientForHeading.svg') center / contain no-repeat;
+}
+
+.home__sales h2::before {
+  width: 441rem;
+  background: url('../images/main/PinkGradientForHeading.svg') center / contain no-repeat;
+}
+
+.page--home .home__creation p {
+  max-width: 416rem;
+  margin-top: 50rem;
+}
+
+.page--home .home__sales p {
+  margin-top: 0;
+}
+
+@media (max-width: 47.5em) {
+  .home--scrollable {
+    --home-scroll-width: 15rem;
+  }
+
+  .page--home .page__content {
+    padding: 0 29.5rem;
+  }
+
+  .home__hero {
+    min-height: 512rem;
+    padding-top: 206rem;
+  }
+
+  .home__hero::before {
+    inset: 117rem -14.5rem auto;
+    height: 287rem;
+    background-size: 25rem 26rem;
+  }
+
+  .home__hero::after {
+    inset: -76rem -29.5rem 0;
+    background-position:
+      251rem 205rem,
+      46rem 434rem,
+      284rem 412rem,
+      0 467rem;
+    background-size: 46rem 46rem, 46rem 46rem, 52rem 62rem, 241rem 49rem;
+  }
+
+  .home__hero h1::before {
+    left: -102rem;
+    top: -205rem;
+    width: 216rem;
+    height: 425rem;
+  }
+
+  .home__hero h1::after {
+    left: 196rem;
+    top: 275rem;
+    width: 194rem;
+    height: 39rem;
+    transform: scaleX(0.58);
+    transform-origin: left;
+  }
+
+  .home__title {
+    display: none;
+  }
+
+  .home__tagline {
+    margin-top: 0;
+    font-size: var(--size-h1);
+  }
+
+  .home__creation {
+    min-height: 515rem;
+  }
+
+  .home__sales {
+    display: block;
+    min-height: 1000rem;
+    margin-top: 75rem;
+  }
+
+  .home__creation h2,
+  .home__sales h2 {
+    font-size: 32rem;
+  }
+
+  .home__creation h2::before,
+  .home__sales h2::before {
+    left: -17rem;
+    top: 15rem;
+    height: 43rem;
+    transform-origin: left;
+  }
+
+  .home__creation h2::before {
+    width: 534rem;
+    transform: scaleX(0.61);
+  }
+
+  .home__sales h2::before {
+    top: 16rem;
+    width: 463rem;
+    transform: scaleX(0.7);
+  }
+
+  .page--home .home__creation p,
+  .page--home .home__sales p {
+    margin-top: 25rem;
+    font-size: var(--size-small);
+  }
 }

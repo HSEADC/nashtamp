@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="137.047" height="139.146" viewBox="0 0 137.047 139.146" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1343">
+<g id="Rectangle 2897" filter="url(#filter0_g_0_4)">
+<rect x="2.6" y="2.6" width="131.847" height="133.946" fill="#FF37A3"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_g_0_4" x="0" y="0" width="137.047" height="139.146" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="9518" />
+<feDisplacementMap in="shape" scale="5.1999998092651367" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_4">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

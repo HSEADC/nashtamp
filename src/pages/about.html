@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="about">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>О нас</title>
+    <title>о нас</title>
+    <link rel="icon" href="../images/icon.png" />
   </head>
-  <body class="page page--about">
+  <body class="page page--about styleguide">
     <header class="header">
       <a class="header__logo" href="../index.html">
         <img src="../images/logo.svg" alt="наштамп" />
@@ -29,7 +30,75 @@
     </header>
 
     <main class="page__content">
-      <h1>О нас</h1>
+      <div class="about__hero">
+        <span class="about__corners" aria-hidden="true"></span>
+        <h1>
+          рассказываем кто мы и как помогаем творческим идеям становиться
+          реальностью
+        </h1>
+      </div>
+
+      <section class="about__intro">
+        <div class="about__composition" aria-hidden="true"></div>
+        <h2><img src="../images/about/Logo.svg" alt="наштамп" /></h2>
+        <p>
+          медиа для тех, кто любит создавать и хочет воплощать свои идеи в вещи,
+          которые можно потрогать
+        </p>
+        <p>
+          мы хотим показать, что даже небольшая идея может стать началом
+          собственной коллекции, маленького бренда или нового любимого дела
+        </p>
+      </section>
+
+      <section class="about__topics">
+        <h2>мы рассказываем как</h2>
+        <div class="about__cards">
+          <section class="about__card about__card--yellow">
+            <h3>создавать</h3>
+            <p>
+              рассматриваем процесс<br />
+              от поиска идеи до работы<br />
+              с материалами,производствами и упаковкой
+            </p>
+          </section>
+          <section class="about__card about__card--magenta">
+            <h3>продавать</h3>
+            <p>
+              собрали статьи о том, как устроены продажи, как определять
+              стоимость продукции и где её продавать
+            </p>
+          </section>
+          <section class="about__card about__card--cyan">
+            <h3>участвовать</h3>
+            <p>
+              объясняем, как попасть<br />
+              на арт-маркет, подготовить продукцию и оформить свой стол
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <div class="about__mission">
+        <p>
+          нам хочется, чтобы между творческой идеей и её воплощением было меньше
+          препятствий,
+        </p>
+        <p>
+          поэтому мы создаём медиа, которое помогает преодолевать сложности и
+          делать то,<br />
+          что нравится
+        </p>
+      </div>
+
+      <section class="about__authors">
+        <h2>авторы:</h2>
+        <div class="about__portraits">
+          <div class="about__portrait">
+            <img src="../images/about/Masha.png" alt="Мария Драчёва" />
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -103,6 +172,10 @@
         <p class="footer__teachers">Загуменкова Софья<br />Комкова Анна</p>
       </div>
     </footer>
+
+    <div class="about__scrollbar" aria-hidden="true">
+      <div class="about__thumb"></div>
+    </div>
 
     <script type="module" src="../javascripts/about.js"></script>
   </body>

@@ -3,16 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Главная</title>
+    <title>наштамп</title>
+    <link rel="icon" href="images/icon.svg" />
   </head>
-  <body class="page page--home">
+  <body class="page page--home styleguide">
     <header class="header">
       <a class="header__logo" href="index.html">
         <img src="images/logo.svg" alt="наштамп" />
       </a>
-      <button class="header__burger" id="burger" type="button" title="Меню"></button>
+      <button
+        class="header__burger"
+        id="burger"
+        type="button"
+        title="Меню"
+      ></button>
       <nav class="header__nav">
-        <a class="header__link header__link--active" href="index.html">Главная</a>
+        <!-- <a class="header__link header__link--active" href="index.html"
+          >Главная</a
+        > -->
         <a class="header__link" href="pages/about.html">О&nbsp;нас</a>
         <a class="header__link" href="pages/creation.html">Создание</a>
         <a class="header__link" href="pages/sales.html">Продажи</a>
@@ -22,8 +30,29 @@
     </header>
 
     <main class="page__content">
-      <h1>Главная</h1>
-      <p>Медиа о&nbsp;том, как создавать авторские вещи и&nbsp;развивать своё творческое дело.</p>
+      <section class="home__hero">
+        <h1>
+          <span class="home__title">
+            наштамп — медиа о создании и продаже авторского мерча
+          </span>
+          <span class="home__tagline"
+            >расскажем как превратить идею в вещь!</span
+          >
+        </h1>
+      </section>
+
+      <section class="home__creation">
+        <h2>покажем как создавать</h2>
+        <p>
+          мы разобрали важные этапы создания авторской продукции, от идеи до
+          техник воплощения в физическом предмете
+        </p>
+      </section>
+
+      <section class="home__sales">
+        <h2>поможем перестать бояться продаж</h2>
+        <p>рассказали, как организовать продажи и выбирать площадки</p>
+      </section>
     </main>
 
     <footer class="footer">
@@ -40,27 +69,67 @@
         <a class="footer__link" href="pages/styleguide.html">стайлгайд</a>
       </nav>
 
-      <form class="footer__form" action="https://formspree.io/f/xoejnobb" method="post">
-        <h2 class="footer__title"><span class="footer__title-line"><span>узнавайте</span> об&nbsp;обновлениях</span><span class="footer__title-line">как только они появились</span></h2>
+      <form
+        class="footer__form"
+        action="https://formspree.io/f/xoejnobb"
+        method="post"
+      >
+        <h2 class="footer__title">
+          <span class="footer__title-line"
+            ><span>узнавайте</span> об&nbsp;обновлениях</span
+          ><span class="footer__title-line">как только они появились</span>
+        </h2>
         <div class="footer__form-fields">
-          <label class="footer__label" for="updates-email">Электронная почта</label>
-          <input class="footer__input" id="updates-email" name="email" type="email" placeholder="Введи свой e-mail" autocomplete="email" maxlength="254" required />
-          <button class="footer__submit" type="submit"><span class="footer__submit-text">Отправить</span><span class="footer__submit-stripes"></span></button>
+          <label class="footer__label" for="updates-email"
+            >Электронная почта</label
+          >
+          <input
+            class="footer__input"
+            id="updates-email"
+            name="email"
+            type="email"
+            placeholder="Введи свой e-mail"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+          <button class="footer__submit" type="submit">
+            <span class="footer__submit-text">Отправить</span
+            ><span class="footer__submit-stripes"></span>
+          </button>
         </div>
         <p class="footer__status" role="status"></p>
       </form>
 
       <div class="footer__socials">
-        <a class="footer__social-link footer__social-link--vk" href="https://vk.ru/club242082911" target="_blank" rel="noopener noreferrer" title="ВКонтакте"></a>
-        <a class="footer__social-link footer__social-link--telegram" href="https://t.me/stuck_media" target="_blank" rel="noopener noreferrer" title="Telegram"></a>
+        <a
+          class="footer__social-link footer__social-link--vk"
+          href="https://vk.ru/club242082911"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="ВКонтакте"
+        ></a>
+        <a
+          class="footer__social-link footer__social-link--telegram"
+          href="https://t.me/stuck_media"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Telegram"
+        ></a>
       </div>
 
       <div class="footer__credits">
         <p class="footer__school">hse art and design school</p>
-        <p class="footer__team">Космачёва Анна, Никифоров Николай, Драчева Мария</p>
+        <p class="footer__team">
+          Космачёва Анна, Никифоров Николай, Драчева Мария
+        </p>
         <p class="footer__teachers">Загуменкова Софья<br />Комкова Анна</p>
       </div>
     </footer>
+
+    <div class="home__scrollbar" aria-hidden="true">
+      <div class="home__thumb"></div>
+    </div>
 
     <script type="module" src="javascripts/index.js"></script>
   </body>

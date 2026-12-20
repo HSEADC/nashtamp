@@ -1,0 +1,602 @@
+/* полоса прокрутки страницы */
+.about--scrollable {
+  --about-scroll-width: calc(100vw * 24.87 / 1440);
+  scrollbar-width: none;
+}
+
+.about--scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.about__scrollbar {
+  display: none;
+}
+
+.about--scrollable .about__scrollbar {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 1;
+  display: block;
+  width: var(--about-scroll-width);
+  pointer-events: none;
+}
+
+.about__thumb {
+  height: 40%;
+  background: linear-gradient(to left, #ed008c -13.6%, transparent);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.about__thumb:active {
+  cursor: grabbing;
+}
+
+.page--about .page__content {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 70rem var(--space-block) 54rem;
+  background-color: #fcf4ff;
+}
+
+/* Единая текстура поверх страницы и полосы прокрутки */
+.page--about {
+  position: relative;
+  isolation: isolate;
+}
+
+.page--about > .footer {
+  z-index: 2;
+}
+
+.page--about::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../images/about/paper-texture.png')
+    center calc(var(--paper-top, 0px) - 137rem) / 1490rem 1000rem repeat-y;
+  mix-blend-mode: color-burn;
+  opacity: 0.25;
+  --paper-edge: calc(100% - var(--about-scroll-width, 0px));
+  clip-path: polygon(
+    0 var(--paper-top), var(--paper-edge) var(--paper-top),
+    var(--paper-edge) 0, 100% 0, 100% 100%,
+    var(--paper-edge) 100%, var(--paper-edge) var(--paper-bottom),
+    0 var(--paper-bottom)
+  );
+}
+
+.page--about .page__content :is(h1, h2, h3, p) {
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-box: trim-both cap alphabetic;
+}
+
+.page--about .page__content :is(h1, h2, h3) {
+  filter: url('../images/styleguide/print-texture.svg#print-texture');
+}
+
+/* первый экран */
+.about__hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 526rem;
+}
+
+.about__corners {
+  position: absolute;
+  inset: -1rem -2rem;
+  pointer-events: none;
+  background:
+    url('../images/about/FrameTopLeft.svg') left top,
+    url('../images/about/FrameTopRight.svg') right top,
+    url('../images/about/FrameBottomLeft.svg') left bottom,
+    url('../images/about/FrameBottomRight.svg') right bottom;
+  background-size: 35rem 36rem;
+  background-repeat: no-repeat;
+}
+
+.about__hero h1 {
+  max-width: 899rem;
+  font-size: var(--size-h2);
+  text-align: center;
+  transform: translateY(-18rem);
+}
+
+.about__hero::before,
+.about__mission::after {
+  content: '';
+  position: absolute;
+  width: 54rem;
+  height: 54rem;
+  top: 171rem;
+  right: 32rem;
+  background: url('../images/about/PinkSquares.svg') center / contain no-repeat;
+}
+
+.about__hero::after {
+  content: '';
+  position: absolute;
+  right: -56rem;
+  bottom: 101rem;
+  width: 257rem;
+  height: 98rem;
+  background: linear-gradient(to left, var(--color-yellow), transparent)
+      right top / 78% 45% no-repeat,
+    linear-gradient(to left, var(--color-yellow), transparent)
+      right bottom / 100% 45% no-repeat;
+}
+
+/* о медиа */
+.about__intro {
+  position: relative;
+  max-width: 581rem;
+  margin: 142rem 0 0 50%;
+}
+
+.about__intro::before {
+  content: '';
+  position: absolute;
+  top: 61rem;
+  right: calc(100% + 270rem);
+  width: 79.36rem;
+  height: 94.51rem;
+  background: url('../images/about/arrows.svg')
+    center / contain no-repeat;
+}
+
+.about__composition {
+  position: absolute;
+  left: -720rem;
+  top: -72rem;
+  width: 336rem;
+  height: 445rem;
+  pointer-events: none;
+  background:
+    url('../images/about/aim.svg') 104rem 292rem / 57rem 57rem,
+    url('../images/about/Lines.svg') 140rem 72rem / 36rem 98rem,
+    url('../images/about/PinkTrail.svg') 7.6rem 369rem / 241rem 41rem,
+    url('../images/about/BlueGradients.svg') 0 312rem / 336rem 55rem;
+  background-repeat: no-repeat;
+}
+
+.about__composition::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../images/about/YellowGradient.svg')
+    left bottom / 178rem 353rem no-repeat;
+}
+
+.about__composition::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -55rem;
+  width: 178rem;
+  height: 351rem;
+  background: url('../images/about/OverlappingCircles.svg#svgView(viewBox(-55,0,178,351))')
+    center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+}
+
+.about__intro h2::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -399rem;
+  top: 46rem;
+  width: 67rem;
+  height: 67rem;
+  background: url('../images/about/BlueSquares.svg') center / contain no-repeat;
+}
+
+.page--about .about__intro h2 {
+  position: relative;
+  width: 249rem;
+  filter: none;
+}
+
+.page--about .about__intro h2 + p {
+  margin-top: var(--space-block);
+}
+
+.about__intro p + p {
+  margin-top: 44rem;
+}
+
+.about__intro::after {
+  content: '';
+  position: absolute;
+  top: 344rem;
+  right: -71rem;
+  width: 171rem;
+  height: 29rem;
+  background: url('../images/about/cmy.svg') center / contain no-repeat;
+}
+
+/* направления */
+.about__topics {
+  margin-top: 272rem;
+}
+
+.about__topics h2 {
+  font-size: var(--size-h3);
+  position: relative;
+}
+
+.about__topics h2::before {
+  content: '';
+  position: absolute;
+  inset: -3rem auto auto -12rem;
+  width: 421rem;
+  max-width: 100%;
+  height: 42rem;
+  background: url('../images/about/BlueGradientForHeading.svg')
+    left center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+.about__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380rem), 1fr));
+  gap: 32rem;
+  margin-top: 99rem;
+}
+
+.about__card {
+  padding: 0 20rem 25rem;
+  background: linear-gradient(transparent, var(--card-color));
+}
+
+.about__card--yellow {
+  --card-color: var(--color-yellow);
+}
+
+.about__card--magenta {
+  --card-color: var(--color-magenta);
+}
+
+.about__card--cyan {
+  --card-color: var(--color-cyan);
+}
+
+.about__card h3,
+.about__mission p {
+  font-size: var(--size-h4);
+}
+
+.page--about .about__card h3 + p {
+  margin-top: 43rem;
+}
+
+/* цель и авторы */
+.about__mission {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 240rem;
+}
+
+.about__mission p:first-child {
+  max-width: 499rem;
+}
+
+.about__mission p + p {
+  max-width: 587rem;
+  position: relative;
+  margin-top: 106rem;
+}
+
+.about__mission p + p::before {
+  content: '';
+  position: absolute;
+  left: -56rem;
+  top: -30rem;
+  width: 104rem;
+  height: 226rem;
+  background: url('../images/about/Lines.svg')
+      left top / 36rem 98rem no-repeat,
+    linear-gradient(to right, var(--color-cyan), transparent)
+      right bottom / 92rem 212rem no-repeat;
+  z-index: -1;
+}
+
+.about__mission::before {
+  content: '';
+  position: absolute;
+  left: -56rem;
+  top: -66rem;
+  width: 154rem;
+  height: 210rem;
+  z-index: -1;
+  background: linear-gradient(to right, var(--color-yellow), transparent)
+      left center / 55% 100% no-repeat,
+    url('../images/about/PinkTrail2.svg')
+      15rem 16rem / 138rem 41rem no-repeat;
+}
+
+.about__mission::after {
+  top: 276rem;
+  left: calc(50% + 14rem);
+  width: 64rem;
+  height: 64rem;
+}
+
+.about__authors {
+  max-width: 416rem;
+  margin: 146rem 0 0 auto;
+}
+
+.about__authors h2 {
+  font-size: var(--size-text);
+}
+
+.about__portraits {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10rem;
+  margin-top: 12rem;
+}
+
+.about__portraits::before,
+.about__portraits::after,
+.about__portrait {
+  grid-row: 1;
+  aspect-ratio: 131.847 / 133.946;
+}
+
+.about__portraits::before,
+.about__portraits::after {
+  content: '';
+  background: url('../images/about/anya.svg') center / 104% 104% no-repeat;
+}
+
+.about__portraits::after {
+  background: var(--color-cyan);
+}
+
+.about__portrait {
+  grid-column: 3;
+  display: grid;
+  place-items: center;
+}
+
+.about__portrait img {
+  width: 103.25%;
+  max-width: none;
+  height: auto;
+  margin: -2rem;
+}
+
+@media (max-width: 47.5em) {
+  .about--scrollable {
+    --about-scroll-width: 15rem;
+  }
+
+  .page--about .header {
+    padding: 84rem 28rem 46rem 30rem;
+    background: #fcf4ff;
+    color: var(--color-ink);
+  }
+
+  .page--about .header__logo,
+  .page--about .header__burger {
+    filter: invert(1);
+  }
+
+  .page--about .page__content {
+    padding: 20rem 29.5rem 103rem;
+    --size-text: var(--size-small);
+  }
+
+  .about__hero {
+    min-height: 387rem;
+  }
+
+  .about__corners {
+    inset: 0 -14.5rem;
+    background-size: 25rem 26rem;
+  }
+
+  .about__hero h1 {
+    max-width: 271rem;
+    font-size: var(--size-h1);
+    transform: translateY(-3rem);
+  }
+
+  .about__hero::before,
+  .about__hero::after {
+    display: none;
+  }
+
+  .about__intro {
+    margin: 101rem 0 0;
+  }
+
+  .about__intro::before {
+    top: -62rem;
+    right: 43.5rem;
+    width: 47rem;
+    height: 56rem;
+    transform: rotate(-90deg);
+  }
+
+  .page--about .about__intro h2 {
+    width: 152.27rem;
+  }
+
+  .about__intro h2::before {
+    left: 262rem;
+    top: -20rem;
+    width: 39rem;
+    height: 39rem;
+  }
+
+  .page--about .about__intro h2 + p {
+    max-width: 316rem;
+    margin-top: 28rem;
+  }
+
+  .about__intro p + p {
+    margin-top: 22rem;
+  }
+
+  .about__intro::after {
+    top: 199.5rem;
+    right: -17rem;
+    width: 123rem;
+    height: 21rem;
+  }
+
+  .about__composition {
+    left: -29.5rem;
+    top: 210rem;
+    width: 390rem;
+    height: 150rem;
+    overflow: hidden;
+    background:
+      url('../images/about/aim.svg') 123.1rem 92.7rem / 37rem 37rem no-repeat;
+  }
+
+  .about__composition::before {
+    inset: 178rem auto auto 125rem;
+    width: 158rem;
+    height: 312rem;
+    transform-origin: top left;
+    transform: rotate(-90deg);
+    background-size: 100% 100%;
+    z-index: -1;
+  }
+
+  .about__composition::after {
+    top: 0;
+    left: 0;
+    width: 178rem;
+    height: 351rem;
+    background: url('../images/about/OverlappingCircles.svg#svgView(viewBox(-55,0,178,351))')
+      center / 100% 100% no-repeat;
+    transform-origin: top left;
+    transform: translate(188rem, 178rem) rotate(-90deg) scale(0.694);
+  }
+
+  .about__topics {
+    position: relative;
+    margin: 253rem 0 0 -14.5rem;
+  }
+
+  .about__topics::before,
+  .about__topics::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .about__topics::before {
+    top: -207rem;
+    left: -15rem;
+    width: 228rem;
+    height: 72rem;
+    background:
+      url('../images/about/BlueGradients.svg') left bottom / 228rem 37rem no-repeat,
+      url('../images/about/PinkTrail.svg') -3rem top / 164rem 28rem no-repeat;
+    transform: scaleY(-1);
+  }
+
+  .about__topics::after {
+    top: -242rem;
+    left: 0;
+    width: 25rem;
+    height: 66rem;
+    background: url('../images/about/Lines.svg') center / contain no-repeat;
+    transform: rotate(-90deg) scaleY(-1);
+  }
+
+  .about__topics h2 {
+    margin-inline: 7rem -7rem;
+    font-size: 32rem;
+  }
+
+  .about__topics h2::before {
+    inset: 10rem auto auto -7rem;
+    width: 161rem;
+    height: 24rem;
+  }
+
+  .about__cards {
+    margin-top: 59.6rem;
+    gap: 25rem;
+  }
+
+  .about__card {
+    min-height: 109.5rem;
+    padding: 0 15rem 12rem;
+  }
+
+  .about__card h3,
+  .about__mission p {
+    font-size: 24rem;
+  }
+
+  .page--about .about__card h3 + p {
+    max-width: 258rem;
+    margin: 25rem 0 0 3rem;
+  }
+
+  .about__mission {
+    grid-template-columns: 1fr;
+    max-width: 301rem;
+    margin-top: 112.5rem;
+  }
+
+  .about__mission p + p {
+    max-width: 289rem;
+    margin-top: 56rem;
+  }
+
+  .about__mission br {
+    display: none;
+  }
+
+  .about__mission::before {
+    left: -29.5rem;
+    top: -43rem;
+    width: 94rem;
+    height: 139rem;
+    background-size: 55% 100%, 87rem 24rem;
+    background-position: left center, 6rem 12rem;
+  }
+
+  .about__mission p + p::before {
+    left: -29.5rem;
+    top: -17rem;
+    width: 54rem;
+    height: 142rem;
+    background-size: 22rem 60rem, 52rem 130rem;
+  }
+
+  .about__mission::after {
+    top: 239rem;
+    left: 5rem;
+    width: 35rem;
+    height: 35rem;
+  }
+
+  .about__authors {
+    max-width: 269rem;
+    margin-top: 76.5rem;
+  }
+
+  .about__portraits {
+    gap: 6.5rem;
+    margin-top: 9rem;
+  }
+}
