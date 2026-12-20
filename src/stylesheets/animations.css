@@ -31,11 +31,11 @@
 }
 
 .brand-character__slider--ironic {
-  --target: 48%;
+  --target: 58%;
 }
 
 .brand-character__slider--accessible {
-  --target: 60%;
+  --target: 64%;
 }
 
 .brand-character__thumb {
