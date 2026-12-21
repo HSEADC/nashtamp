@@ -41,6 +41,71 @@
     display: flex;
   }
 
+  .header--sticky {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 84rem 28rem 46rem 30rem;
+  }
+
+  .page--home .header--sticky {
+    margin-bottom: -98rem;
+  }
+
+  .header--sticky::before {
+    height: 100%;
+    background-color: #fcf4ff;
+    background-size: 241rem 174rem, 301rem 178rem, 100vw 100%;
+    background-position: left top, right top, left top;
+  }
+
+  .header--sticky:has(.header__burger--active) {
+    z-index: 5;
+  }
+
+  .header--sticky::after {
+    height: 100%;
+    mask: none;
+  }
+
+  .header--sticky:has(.header__burger--active)::after {
+    height: 100dvh;
+    right: 0;
+  }
+
+  .header--sticky:has(.header__burger--active)::before {
+    right: 0;
+  }
+
+  .header--sticky .header__burger {
+    background: url('../images/header/BurgerMenu.svg') center / 43rem auto no-repeat;
+  }
+
+  .header--sticky .header__burger--active {
+    background-image: url('../images/header/x.svg');
+    background-size: 36rem auto;
+  }
+
+  .header--sticky .header__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    gap: 20rem;
+    height: calc(100dvh - 174rem);
+    overflow-y: auto;
+    flex-wrap: nowrap;
+    padding: 40rem 30rem;
+    background: #fcf4ff;
+    font-size: var(--size-h3);
+  }
+
+  .header--sticky .header__link {
+    isolation: isolate;
+  }
+
+  .header--sticky .header__link::before {
+    transform: translate(-52%, -36%) scale(1.25);
+  }
+
   .page__content {
     padding: 40rem var(--page-gutter);
   }
@@ -209,15 +274,6 @@
   }
 
   /* стайлгайд */
-  .styleguide {
-    cursor: auto;
-  }
-
-  .styleguide a,
-  .styleguide button:not(:disabled) {
-    cursor: pointer;
-  }
-
   .styleguide__layout {
     display: block;
   }
@@ -663,5 +719,29 @@
 
   .styleguide__image-mobile {
     display: block;
+  }
+}
+
+/* ссылки доступны и без сценариев */
+@media (max-width: 47.5em) and (scripting: none) {
+  .header .header__burger {
+    display: none;
+  }
+
+  .header .header__nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+    height: auto;
+    gap: 12rem;
+    padding: 0;
+    font-size: var(--size-small);
+    background: none;
+  }
+
+  .header--sticky .header__link::before {
+    transform: translate(-55%, -36%) scale(0.75);
   }
 }

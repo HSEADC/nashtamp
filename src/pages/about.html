@@ -4,10 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>о нас</title>
+    <style media="(prefers-reduced-motion: no-preference)">
+      @view-transition { navigation: auto; }
+    </style>
+    <link rel="preload" href="../fonts/MenoeGrotesquePro-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
     <link rel="icon" href="../images/icon.png" />
   </head>
   <body class="page page--about styleguide">
-    <header class="header">
+    <header class="header header--sticky">
       <a class="header__logo" href="../index.html">
         <img src="../images/logo.svg" alt="наштамп" />
       </a>
@@ -16,16 +21,12 @@
         id="burger"
         type="button"
         title="Меню"
+        aria-controls="header-nav"
+        aria-expanded="false"
       ></button>
-      <nav class="header__nav">
-        <a class="header__link" href="../index.html">Главная</a>
-        <a class="header__link header__link--active" href="about.html"
-          >О&nbsp;нас</a
-        >
-        <a class="header__link" href="creation.html">Создание</a>
-        <a class="header__link" href="sales.html">Продажи</a>
-        <a class="header__link" href="markets.html">Маркеты</a>
-        <a class="header__link" href="handbook.html">Справочник</a>
+      <nav class="header__nav" id="header-nav">
+        <a class="header__link header__link--about header__link--active" href="about.html" aria-current="page">О&nbsp;нас</a>
+        <a class="header__link header__link--dictionary" href="dictionary.html">Словарь</a>
       </nav>
     </header>
 
@@ -39,7 +40,9 @@
       </div>
 
       <section class="about__intro">
-        <div class="about__composition" aria-hidden="true"></div>
+        <div class="about__composition" aria-hidden="true">
+          <span class="about__trails"></span>
+        </div>
         <h2><img src="../images/about/Logo.svg" alt="наштамп" /></h2>
         <p>
           медиа для тех, кто любит создавать и хочет воплощать свои идеи в вещи,
@@ -52,6 +55,7 @@
       </section>
 
       <section class="about__topics">
+        <span class="about__trails" aria-hidden="true"></span>
         <h2>мы рассказываем как</h2>
         <div class="about__cards">
           <section class="about__card about__card--yellow">
@@ -95,7 +99,13 @@
         <h2>авторы:</h2>
         <div class="about__portraits">
           <div class="about__portrait">
-            <img src="../images/about/Masha.png" alt="Мария Драчёва" />
+            <img src="../images/about/anya.png" alt="Аня" />
+          </div>
+          <div class="about__portrait">
+            <img src="../images/about/kolya.png" alt="Коля" />
+          </div>
+          <div class="about__portrait">
+            <img src="../images/about/masha.png" alt="Маша" />
           </div>
         </div>
       </section>
@@ -111,7 +121,7 @@
         <a class="footer__link" href="creation.html">создание</a>
         <a class="footer__link" href="sales.html">продажи</a>
         <a class="footer__link" href="markets.html">маркеты</a>
-        <a class="footer__link" href="handbook.html">справочник</a>
+        <a class="footer__link" href="dictionary.html">словарь</a>
         <a class="footer__link" href="styleguide.html">стайлгайд</a>
       </nav>
 

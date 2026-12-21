@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Как делать скидки и не уходить в минус</title>
+    <style media="(prefers-reduced-motion: no-preference)">
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link
+      rel="preload"
+      href="../fonts/MenoeGrotesquePro-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <link rel="icon" href="../images/icon.svg" />
+    <link rel="stylesheet" href="../stylesheets/article.css" />
+  </head>
+  <body class="page page--article">
+    <header class="header header--sticky">
+      <a class="header__logo" href="../index.html">
+        <img src="../images/logo.svg" alt="наштамп" />
+      </a>
+      <button
+        class="header__burger"
+        id="burger"
+        type="button"
+        title="Меню"
+        aria-controls="header-nav"
+        aria-expanded="false"
+      ></button>
+      <nav class="header__nav" id="header-nav">
+        <a class="header__link header__link--about" href="about.html"
+          >О&nbsp;нас</a
+        >
+        <a class="header__link header__link--dictionary" href="dictionary.html"
+          >Словарь</a
+        >
+      </nav>
+    </header>
+
+    <main class="page__content article">
+      <article>
+        <div class="article__hero">
+          <h1>как делать скидки и не уходить в <mark>минус</mark></h1>
+        </div>
+        <p>
+          Скидки — хороший способ привлечь покупателей, освободить место
+          для следующего тиража или порадовать тех, кто давно следит за вашим
+          творчеством. Но за привлекательной ценой может скрываться неприятный
+          сюрприз, когда вещи продаются, а денег на производство новой коллекции
+          не хватает.
+        </p>
+        <p class="article__callout">
+          Сейчас разберёмся, как грамотно рассчитывать скидки, когда их стоит
+          делать и как сделать покупку выгодной не только для покупателя,
+          но и для себя.
+        </p>
+        <section>
+          <h2>01. Разберитесь, сколько стоит ваша вещь</h2>
+          <p>
+            Прежде чем делать скидку, важно понимать, из чего складывается цена
+            вашей продукции и сколько вы зарабатываете с каждой продажи.
+            Учитывайте не только затраты на производство, но и упаковку,
+            комиссии площадок, продвижение и собственный труд. О том, как учесть
+            все расходы и правильно устанавливать цену, мы подробно рассказали в
+            <mark>отдельной статье</mark>. А здесь разберёмся, насколько можно
+            снизить эту цену.
+          </p>
+          <p>
+            Допустим, вы продаёте брелок за 600 рублей, а все расходы на него
+            составляют 350 рублей. Без скидки вы зарабатываете 250 рублей,
+            со скидкой в 20% — 130, а со скидкой в 50% уже теряете 50 рублей.
+            Рассчитать максимальную скидку, при которой вы не уйдёте в минус,
+            можно по формуле:
+          </p>
+          <p class="article__formula">
+            Максимальная скидка = (Цена − Расходы) ÷ Цена × 100%
+          </p>
+          <p>
+            Но просто окупить расходы недостаточно. Заранее определите, какую
+            прибыль вы хотите сохранить, чтобы даже во время акции зарабатывать
+            и развивать свой проект.
+          </p>
+        </section>
+        <section>
+          <h2>02. Больше продаж — не всегда больше прибыли</h2>
+          <p>
+            Может показаться, что снижение цены легко компенсировать количеством
+            проданных вещей. Но это работает не всегда.
+          </p>
+          <p>
+            Вернёмся к нашим брелокам. Без скидки продажа 10 штук принесёт вам 2
+            500 рублей прибыли. Со скидкой в 20% для получения примерно такой
+            же суммы придётся продать уже 20 брелоков. При планировании акции
+            также полезно учитывать точку безубыточности — количество продукции,
+            которое необходимо продать, чтобы покрыть все расходы проекта.
+          </p>
+          <p>
+            Снижение цены может увеличить
+            <a href="dictionary.html">конверсию</a>, однако рост конверсии сам
+            по себе ещё не означает, что акция принесла больше денег. Оценивайте
+            не только количество заказов, но и то, сколько вы в итоге
+            заработали.
+          </p>
+        </section>
+        <section>
+          <h2>03. Определите, зачем вам нужна скидка</h2>
+          <p>
+            Не обязательно снижать цены только потому, что так делают другие
+            авторы. У каждой скидки должна быть конкретная цель.
+          </p>
+          <div class="article__examples">
+            <div>
+              <h3>Освободить место для нового тиража</h3>
+              <p>
+                Если у вас остались вещи из предыдущей коллекции, скидка поможет
+                освободить место для новой продукции и вернуть часть вложенных
+                средств.
+              </p>
+            </div>
+            <div>
+              <h3>Познакомить покупателей со своим творчеством</h3>
+              <p>
+                Небольшая скидка на первый заказ может помочь тем, кто давно
+                присматривается к вашим работам, решиться на покупку.
+              </p>
+            </div>
+            <div>
+              <h3>Отметить особенное событие</h3>
+              <p>
+                День рождения проекта, годовщина первой коллекции или участие
+                в маркете могут стать поводом для небольшой тематической акции.
+              </p>
+            </div>
+            <div>
+              <h3>Порадовать постоянных покупателей</h3>
+              <p>
+                Персональный промокод или небольшая скидка для тех, кто уже
+                покупал ваши вещи, — приятный способ поблагодарить их
+                за поддержку.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>04. Не обязательно снижать цену</h2>
+          <p>Сделать покупку привлекательнее можно и без больших скидок.</p>
+          <p>
+            Попробуйте объединить несколько вещей в набор и предложить его
+            по более выгодной цене или воспользоваться
+            <a href="dictionary.html">кросс-селлингом</a>. Также можно добавить
+            к заказу небольшой подарок или предложить бесплатную доставку
+            при покупке на определённую сумму. Главное — заранее рассчитать
+            расходы, чтобы предложение оставалось выгодным и для вас.
+          </p>
+        </section>
+        <p class="article__callout article__callout--end">
+          Цените свой труд! За каждой вещью стоят ваши идеи, время и усилия.
+          Делайте скидки, не обесценивая своё творчество и вложенный в него
+          труд.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__decoration footer__decoration--cyan"></div>
+      <div class="footer__decoration footer__decoration--yellow"></div>
+      <div class="footer__decoration footer__decoration--magenta"></div>
+
+      <nav class="footer__nav">
+        <a class="footer__link" href="about.html">о&nbsp;нас</a>
+        <a class="footer__link" href="creation.html">создание</a>
+        <a class="footer__link" href="sales.html">продажи</a>
+        <a class="footer__link" href="markets.html">маркеты</a>
+        <a class="footer__link" href="dictionary.html">словарь</a>
+        <a class="footer__link" href="styleguide.html">стайлгайд</a>
+      </nav>
+
+      <form
+        class="footer__form"
+        action="https://formspree.io/f/xoejnobb"
+        method="post"
+      >
+        <h2 class="footer__title">
+          <span class="footer__title-line"
+            ><span>узнавайте</span> об&nbsp;обновлениях</span
+          ><span class="footer__title-line">как только они появились</span>
+        </h2>
+        <div class="footer__form-fields">
+          <label class="footer__label" for="updates-email"
+            >Электронная почта</label
+          >
+          <input
+            class="footer__input"
+            id="updates-email"
+            name="email"
+            type="email"
+            placeholder="Введи свой e-mail"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+          <button class="footer__submit" type="submit">
+            <span class="footer__submit-text">Отправить</span
+            ><span class="footer__submit-stripes"></span>
+          </button>
+        </div>
+        <p class="footer__status" role="status"></p>
+      </form>
+
+      <div class="footer__socials">
+        <a
+          class="footer__social-link footer__social-link--vk"
+          href="https://vk.ru/club242082911"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="ВКонтакте"
+        ></a>
+        <a
+          class="footer__social-link footer__social-link--telegram"
+          href="https://t.me/stuck_media"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Telegram"
+        ></a>
+      </div>
+
+      <div class="footer__credits">
+        <p class="footer__school">hse art and design school</p>
+        <p class="footer__team">
+          Космачёва Анна, Никифоров Николай, Драчева Мария
+        </p>
+        <p class="footer__teachers">Загуменкова Софья<br />Комкова Анна</p>
+      </div>
+    </footer>
+
+    <script type="module" src="../javascripts/navigation.js"></script>
+    <script type="module" src="../javascripts/footer.js"></script>
+  </body>
+</html>

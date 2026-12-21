@@ -4,10 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>наштамп</title>
+    <style media="(prefers-reduced-motion: no-preference)">
+      @view-transition { navigation: auto; }
+    </style>
+    <link rel="preload" href="fonts/MenoeGrotesquePro-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="stylesheets/style.css" />
     <link rel="icon" href="images/icon.svg" />
   </head>
   <body class="page page--home styleguide">
-    <header class="header">
+    <header class="header header--sticky">
       <a class="header__logo" href="index.html">
         <img src="images/logo.svg" alt="наштамп" />
       </a>
@@ -16,16 +21,12 @@
         id="burger"
         type="button"
         title="Меню"
+        aria-controls="header-nav"
+        aria-expanded="false"
       ></button>
-      <nav class="header__nav">
-        <!-- <a class="header__link header__link--active" href="index.html"
-          >Главная</a
-        > -->
-        <a class="header__link" href="pages/about.html">О&nbsp;нас</a>
-        <a class="header__link" href="pages/creation.html">Создание</a>
-        <a class="header__link" href="pages/sales.html">Продажи</a>
-        <a class="header__link" href="pages/markets.html">Маркеты</a>
-        <a class="header__link" href="pages/handbook.html">Справочник</a>
+      <nav class="header__nav" id="header-nav">
+        <a class="header__link header__link--about" href="pages/about.html">О&nbsp;нас</a>
+        <a class="header__link header__link--dictionary" href="pages/dictionary.html">Словарь</a>
       </nav>
     </header>
 
@@ -47,11 +48,122 @@
           мы разобрали важные этапы создания авторской продукции, от идеи до
           техник воплощения в физическом предмете
         </p>
+        <div class="home__merch">
+          <div class="home__item home__item--bag">
+            <img src="images/main/Bag.png" alt="шопер" />
+            <img src="images/main/BagC.png" alt="" />
+            <span>создание</span>
+            <strong>как сделать шопер</strong>
+          </div>
+          <div class="home__item home__item--notebook">
+            <img src="images/main/Notebook.png" alt="блокнот" />
+            <img src="images/main/NotebookС.png" alt="" />
+            <span>создание</span>
+            <strong>как сделать блокнот</strong>
+          </div>
+          <div class="home__item home__item--pins">
+            <img src="images/main/Pins.png" alt="пины" />
+            <img src="images/main/PinsC.png" alt="" />
+            <span>создание</span>
+            <strong>как сделать пины</strong>
+          </div>
+          <div class="home__item home__item--keychain">
+            <img src="images/main/Keychain.png" alt="брелок" />
+            <img src="images/main/KeychainM.png" alt="" />
+            <span>создание</span>
+            <strong>как сделать брелок</strong>
+          </div>
+          <div class="home__item home__item--stickerpack">
+            <img src="images/main/StickerPack.png" alt="стикерпак" />
+            <img src="images/main/StickerPackY.png" alt="" />
+            <span>создание</span>
+            <strong>как сделать стикерпак</strong>
+          </div>
+        </div>
+        <!-- <a class="button button--print" href="pages/creation.html">
+          <span class="button__label">узнать ещё</span>
+        </a> -->
       </section>
 
       <section class="home__sales">
         <h2>поможем перестать бояться продаж</h2>
         <p>рассказали, как организовать продажи и выбирать площадки</p>
+        <div class="home__cards">
+          <a href="pages/article.html" class="article-card article-card--default">
+            <small class="article-card__filter">ценообразование</small>
+            <h3 class="article-card__title">Как делать скидки<br />и не уходить<br />в минус</h3>
+            <div class="article-card__gradient"></div>
+            <img src="images/main/Tag.png" alt="" />
+          </a>
+          <article class="article-card article-card--default">
+            <small class="article-card__filter">организация</small>
+            <h3 class="article-card__title">Хранение тиражей</h3>
+            <div class="article-card__gradient"></div>
+            <img src="images/main/Box.png" alt="" />
+          </article>
+          <article class="article-card article-card--default">
+            <small class="article-card__filter">офлайн-продажи</small>
+            <h3 class="article-card__title">Как арендовать полку в магазине</h3>
+            <div class="article-card__gradient"></div>
+            <img src="images/main/Shelf.png" alt="" />
+          </article>
+        </div>
+        <!-- <a class="button button--print" href="pages/sales.html">
+          <span class="button__label">узнать ещё</span>
+        </a> -->
+      </section>
+
+      <section class="home__markets">
+        <h2>объясним, что такое маркеты и с чем их нужно есть</h2>
+        <div class="home__banner">
+          <picture>
+            <source media="(max-width: 47.5em)" srcset="images/main/ArticleBannerImageDefaultMobile.png" />
+            <img src="images/main/ArticleBannerImageDefault.png" alt="" />
+          </picture>
+          <picture>
+            <source media="(max-width: 47.5em)" srcset="images/main/ArticleBannerImageHoverMobile.png" />
+            <img src="images/main/ArticleBannerImageHover.png" alt="" />
+          </picture>
+          <small>как попасть</small>
+          <h3>Как найти свой первый арт-маркет</h3>
+        </div>
+        <!-- <a class="button button--print" href="pages/markets.html">
+          <span class="button__label">узнать ещё</span>
+        </a> -->
+      </section>
+
+      <section class="home__dictionary">
+        <h2>собрали всё, что может пригодиться</h2>
+        <p>подготовили подборки терминов и производств</p>
+        <div class="home__cards">
+          <a class="home__term home__term--creation" href="pages/dictionary.html">
+            <small>создание</small>
+            <span>Сэмпл</span>
+          </a>
+          <a class="home__term home__term--sales" href="pages/dictionary.html">
+            <small>продажи</small>
+            <span>Оферта</span>
+          </a>
+          <a class="home__term home__term--markets" href="pages/dictionary.html">
+            <small>маркеты</small>
+            <span>Пегборд</span>
+          </a>
+          <a class="home__term home__term--markets" href="pages/dictionary.html">
+            <small>маркеты</small>
+            <span>Бандл</span>
+          </a>
+          <a class="home__term home__term--creation" href="pages/dictionary.html">
+            <small>создание</small>
+            <span>Биговка</span>
+          </a>
+          <a class="home__term home__term--sales" href="pages/dictionary.html">
+            <small>продажи</small>
+            <span>Конверсия</span>
+          </a>
+        </div>
+        <a class="button button--print" href="pages/dictionary.html">
+          <span class="button__label">узнать ещё</span>
+        </a>
       </section>
     </main>
 
@@ -65,7 +177,7 @@
         <a class="footer__link" href="pages/creation.html">создание</a>
         <a class="footer__link" href="pages/sales.html">продажи</a>
         <a class="footer__link" href="pages/markets.html">маркеты</a>
-        <a class="footer__link" href="pages/handbook.html">справочник</a>
+        <a class="footer__link" href="pages/dictionary.html">словарь</a>
         <a class="footer__link" href="pages/styleguide.html">стайлгайд</a>
       </nav>
 

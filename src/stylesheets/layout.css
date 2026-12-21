@@ -8,7 +8,7 @@
   --color-magenta: #ff37a3;
   --color-yellow: #ffd534;
   --color-ink: #2d2329;
-  --color-paper: #fff6ed;
+  --color-paper: #fcf4ff;
 
   --font-body: 'Menoe Grotesque Pro', Arial, sans-serif;
   --size-h1: 86rem;
@@ -28,10 +28,15 @@
 
 /* масштабирование относительно макета 1440 */
 html {
+  background-color: var(--color-paper);
   font-size: calc(1vw / 14.4);
 }
 
 body {
+  position: relative;
+  isolation: isolate;
+  --paper-top: 0px;
+  --paper-bottom: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -76,6 +81,41 @@ a:focus-visible,
 button:focus-visible {
   outline: var(--border-width) solid currentColor;
   outline-offset: 4rem;
+}
+
+/* текстура печати */
+.page--home::after,
+.page--about::after,
+.header::after,
+.footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('../images/about/paper-texture.png') center
+    calc(var(--paper-top) - 137rem) / 1490rem 1000rem repeat-y;
+  mix-blend-mode: color-burn;
+  opacity: 0.25;
+}
+
+.header,
+.footer {
+  --paper-top: 0px;
+  isolation: isolate;
+}
+
+.header {
+  position: relative;
+}
+
+.header--sticky::after {
+  right: var(--home-scroll-width, var(--about-scroll-width, 0px));
+  height: 125rem;
+  mask: url('../images/header/DesktopHeaderBackground.svg') center / 100% 100%;
+}
+
+.header--sticky ~ .footer {
+  z-index: 4;
 }
 
 /* типографика */
@@ -157,6 +197,87 @@ p + p {
 .header__link--active {
   text-decoration: underline;
   text-underline-offset: 5rem;
+}
+
+/* закреплённая шапка */
+.header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 92rem;
+  padding: 55rem 55rem 3rem;
+  background: none;
+  color: var(--color-ink);
+  text-transform: lowercase;
+  pointer-events: none;
+}
+
+.header--sticky::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--home-scroll-width, var(--about-scroll-width, 0px)) auto 0;
+  z-index: -1;
+  height: 125rem;
+  background:
+    url('../images/header/BlueGradient.svg#svgView(preserveAspectRatio(none))') left top / 196rem 105rem,
+    url('../images/header/YellowLines.png') right top / 301rem 108rem,
+    url('../images/header/DesktopHeaderBackground.svg') left top / 100vw 100%;
+  background-repeat: no-repeat;
+}
+
+.header--sticky > * {
+  pointer-events: auto;
+}
+
+.header--sticky .header__logo {
+  width: 134rem;
+  filter: invert(1);
+}
+
+.header--sticky .header__nav {
+  gap: var(--space-block);
+}
+
+.header--sticky .header__link {
+  position: relative;
+  text-decoration: none;
+}
+
+.header__link--about {
+  --highlight: url('../images/header/AboutHover.svg');
+  --highlight-width: 91rem;
+}
+
+.header__link--dictionary {
+  --highlight: url('../images/header/DictionaryНоver.svg');
+  --highlight-width: 125rem;
+}
+
+.header--sticky .header__link::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: var(--highlight-width);
+  height: 38rem;
+  transform: translate(-55%, -36%);
+  background: var(--highlight) center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header--sticky .header__link--active::before,
+.header--sticky .header__link:focus-visible::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .header--sticky .header__link:hover::before {
+    opacity: 1;
+  }
 }
 
 /* общий подвал */
@@ -529,15 +650,64 @@ p + p {
   );
 }
 
-.styleguide {
-  cursor:
-    url('../images/styleguide/cursor-default.svg') 32 32,
-    auto;
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor:
+      url('../images/styleguide/cursor-default.svg') 32 32,
+      auto;
+  }
+
+  a,
+  button:not(:disabled) {
+    cursor:
+      url('../images/styleguide/cursor-pointer.svg') 32 32,
+      pointer;
+  }
+
+  input:not([type='submit']),
+  textarea,
+  [contenteditable='true'] {
+    cursor: text;
+  }
 }
 
-.styleguide a,
-.styleguide button:not(:disabled) {
-  cursor:
-    url('../images/styleguide/cursor-pointer.svg') 32 32,
-    pointer;
+.site-cursor {
+  display: none;
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 50px;
+  height: 50px;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.site-cursor span {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.site-cursor span:nth-child(1) { background-image: url('../images/styleguide/cursor-default.svg'); }
+.site-cursor span:nth-child(2) { background-image: url('../images/styleguide/cursor-pointer.svg'); }
+.site-cursor span:nth-child(3) { background-image: url('../images/CursorDefaultW.svg'); }
+.site-cursor span:nth-child(4) { background-image: url('../images/CursorPointerW.svg'); }
+
+.site-cursor:not(.site-cursor--footer, .site-cursor--pointer) span:nth-child(1),
+.site-cursor:not(.site-cursor--footer).site-cursor--pointer span:nth-child(2),
+.site-cursor--footer:not(.site-cursor--pointer) span:nth-child(3),
+.site-cursor--footer.site-cursor--pointer span:nth-child(4) { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .has-site-cursor .site-cursor { display: block; }
+  .has-site-cursor body, .has-site-cursor body * { cursor: none !important; }
+  /* Нативный курсор остаётся доступен в верхнем слое диалога. */
+  html:has(dialog[open]) .site-cursor { display: none; }
+  .has-site-cursor dialog[open], .has-site-cursor dialog[open] * { cursor: auto !important; }
+  .has-site-cursor dialog[open] button { cursor: pointer !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-cursor span { transition: none; }
 }

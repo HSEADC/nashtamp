@@ -1,3 +1,21 @@
+/* текстура содержимого и полосы прокрутки */
+.page--about::after {
+  z-index: 2;
+  --paper-edge: calc(
+    100% - var(--about-scroll-width, 0px)
+  );
+  clip-path: polygon(
+    0 var(--paper-top),
+    var(--paper-edge) var(--paper-top),
+    var(--paper-edge) 0,
+    100% 0,
+    100% 100%,
+    var(--paper-edge) 100%,
+    var(--paper-edge) var(--paper-bottom),
+    0 var(--paper-bottom)
+  );
+}
+
 /* полоса прокрутки страницы */
 .about--scrollable {
   --about-scroll-width: calc(100vw * 24.87 / 1440);
@@ -40,35 +58,6 @@
   overflow: hidden;
   padding: 70rem var(--space-block) 54rem;
   background-color: #fcf4ff;
-}
-
-/* Единая текстура поверх страницы и полосы прокрутки */
-.page--about {
-  position: relative;
-  isolation: isolate;
-}
-
-.page--about > .footer {
-  z-index: 2;
-}
-
-.page--about::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: url('../images/about/paper-texture.png')
-    center calc(var(--paper-top, 0px) - 137rem) / 1490rem 1000rem repeat-y;
-  mix-blend-mode: color-burn;
-  opacity: 0.25;
-  --paper-edge: calc(100% - var(--about-scroll-width, 0px));
-  clip-path: polygon(
-    0 var(--paper-top), var(--paper-edge) var(--paper-top),
-    var(--paper-edge) 0, 100% 0, 100% 100%,
-    var(--paper-edge) 100%, var(--paper-edge) var(--paper-bottom),
-    0 var(--paper-bottom)
-  );
 }
 
 .page--about .page__content :is(h1, h2, h3, p) {
@@ -160,9 +149,28 @@
   pointer-events: none;
   background:
     url('../images/about/aim.svg') 104rem 292rem / 57rem 57rem,
-    url('../images/about/Lines.svg') 140rem 72rem / 36rem 98rem,
-    url('../images/about/PinkTrail.svg') 7.6rem 369rem / 241rem 41rem,
-    url('../images/about/BlueGradients.svg') 0 312rem / 336rem 55rem;
+    url('../images/about/Lines.svg') 140rem 72rem / 36rem 98rem;
+  background-repeat: no-repeat;
+}
+
+.about__trails {
+  position: absolute;
+  pointer-events: none;
+}
+
+.about__topics .about__trails {
+  display: none;
+}
+
+.about__composition .about__trails {
+  z-index: -1;
+  top: 312rem;
+  left: 0;
+  width: 100%;
+  height: 98rem;
+  background:
+    url('../images/about/PinkTrail.svg') 7.6rem bottom / 241rem 41rem,
+    url('../images/about/BlueGradients.svg') left top / 336rem 55rem;
   background-repeat: no-repeat;
 }
 
@@ -251,7 +259,16 @@
 }
 
 .about__card {
+  position: relative;
+  isolation: isolate;
   padding: 0 20rem 25rem;
+}
+
+.about__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: linear-gradient(transparent, var(--card-color));
 }
 
@@ -347,25 +364,7 @@
   margin-top: 12rem;
 }
 
-.about__portraits::before,
-.about__portraits::after,
 .about__portrait {
-  grid-row: 1;
-  aspect-ratio: 131.847 / 133.946;
-}
-
-.about__portraits::before,
-.about__portraits::after {
-  content: '';
-  background: url('../images/about/anya.svg') center / 104% 104% no-repeat;
-}
-
-.about__portraits::after {
-  background: var(--color-cyan);
-}
-
-.about__portrait {
-  grid-column: 3;
   display: grid;
   place-items: center;
 }
@@ -380,17 +379,6 @@
 @media (max-width: 47.5em) {
   .about--scrollable {
     --about-scroll-width: 15rem;
-  }
-
-  .page--about .header {
-    padding: 84rem 28rem 46rem 30rem;
-    background: #fcf4ff;
-    color: var(--color-ink);
-  }
-
-  .page--about .header__logo,
-  .page--about .header__burger {
-    filter: invert(1);
   }
 
   .page--about .page__content {
@@ -493,14 +481,18 @@
     margin: 253rem 0 0 -14.5rem;
   }
 
-  .about__topics::before,
+  .about__composition .about__trails {
+    display: none;
+  }
+
   .about__topics::after {
     content: '';
     position: absolute;
     pointer-events: none;
   }
 
-  .about__topics::before {
+  .about__topics .about__trails {
+    display: block;
     top: -207rem;
     left: -15rem;
     width: 228rem;
@@ -599,4 +591,62 @@
     gap: 6.5rem;
     margin-top: 9rem;
   }
+}
+
+/* раскрытие печатных слоёв */
+@media (prefers-reduced-motion: no-preference) {
+  .about--animated .about__hero::after {
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 1.1s ease-out;
+  }
+
+  .about--animated .about__trails {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.1s ease-out;
+  }
+
+  .about--animated .about__card::before {
+    clip-path: inset(100% 0 0);
+    transition: clip-path 1.2s ease-out;
+  }
+
+  .about--animated .about__hero.is-visible::after,
+  .about--animated .about__trails.is-visible,
+  .about--animated .about__card.is-visible::before {
+    clip-path: inset(0);
+  }
+
+  .about--animated .about__card :is(h3, p) {
+    mask-image: linear-gradient(black 45%, transparent 55%);
+    mask-size: 100% 250%;
+    mask-position: bottom;
+  }
+
+  .about--animated .about__card.is-visible :is(h3, p) {
+    mask-position: top;
+    animation: about-text-reveal 0.45s ease-out;
+    mask-image: none;
+  }
+}
+
+@keyframes about-text-reveal {
+  from { clip-path: inset(100% -8rem -8rem); }
+  to { clip-path: inset(-8rem); }
+}
+
+.about__hero::before,
+.about__intro::before,
+.about__intro h2::before,
+.about__mission::after {
+  translate: 0 var(--decor-shift, 0px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about__mission.is-visible::before,
+  .about__mission.is-visible p + p::before {
+    animation: about-trail-reveal 1.1s ease-out;
+  }
+}
+@keyframes about-trail-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }

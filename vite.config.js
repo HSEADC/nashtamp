@@ -12,7 +12,8 @@ const pages = {
   creation: 'pages/creation.html',
   sales: 'pages/sales.html',
   markets: 'pages/markets.html',
-  handbook: 'pages/handbook.html',
+  article: 'pages/article.html',
+  dictionary: 'pages/dictionary.html',
   styleguide: 'pages/styleguide.html'
 };
 

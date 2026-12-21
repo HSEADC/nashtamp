@@ -1,3 +1,28 @@
+/* переходы между страницами */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+    animation-timing-function: ease;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home__item img,
+  .home__banner picture,
+  .home__term::before {
+    transition: opacity 0.2s ease;
+  }
+
+  .home__term {
+    transition: border-color 0.2s ease;
+  }
+
+  .header--sticky .header__link::before {
+    transition: opacity 0.18s ease;
+  }
+}
+
 /* навигация */
 .styleguide-nav__link {
   transition: color 0.18s ease;

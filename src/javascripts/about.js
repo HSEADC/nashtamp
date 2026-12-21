@@ -1,4 +1,3 @@
-import '../stylesheets/style.css';
 import './footer.js';
 import './navigation.js';
 
@@ -48,3 +47,26 @@ window.addEventListener('scroll', updateScrollbar, { passive: true });
 window.addEventListener('resize', resizeScrollbar);
 new ResizeObserver(resizeScrollbar).observe(document.body);
 resizeScrollbar();
+
+// Однократное раскрытие графики при появлении в окне
+if ('IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  root.classList.add('about--animated');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  });
+
+  document.querySelectorAll('.about__trails, .about__card').forEach((element) => {
+    observer.observe(element);
+  });
+
+  window.addEventListener('load', () => {
+    document.querySelector('.about__hero').classList.add('is-visible');
+  }, { once: true });
+}
