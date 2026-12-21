@@ -417,7 +417,7 @@
 
   .home__item--bag { --caption-x: 315rem; --caption-y: 10rem; --lift-x: 4px; }
   .home__item--notebook { --caption-x: -102rem; --caption-y: 1rem; --lift-x: -6px; }
-  .home__item--pins { --caption-x: 112rem; --caption-y: 142rem; --lift-x: 8px; }
+  .home__item--pins { --caption-x: 118rem; --caption-y: 106rem; --lift-x: 8px; }
   .home__item--keychain {
     --caption-x: -88rem;
     --caption-y: 151rem;

@@ -86,7 +86,7 @@ button:focus-visible {
 /* текстура печати */
 .page--home::after,
 .page--about::after,
-.header::after,
+:where(body:not(.page--creation, .page--sales, .page--markets)) .header::after,
 .footer::after {
   content: '';
   position: absolute;
@@ -284,21 +284,31 @@ p + p {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: 560rem;
-  padding: 25rem 55rem 26rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 334rem;
+  grid-template-areas:
+    'form nav'
+    'socials nav'
+    'credits credits';
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  min-height: 479rem;
+  padding: 20rem 55rem 31rem;
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
 .footer__nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20rem;
+  grid-area: nav;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: repeat(4, 26rem);
+  grid-auto-flow: column;
+  align-self: start;
+  width: 100%;
+  gap: 0 45rem;
   font-size: 24rem;
-  line-height: 1.48;
+  line-height: 26rem;
 }
 
 .footer__link:hover,
@@ -307,15 +317,15 @@ p + p {
 }
 
 .footer__form {
-  margin-top: 57rem;
+  grid-area: form;
   width: 790rem;
   max-width: 100%;
 }
 
 .footer__title {
-  width: 654rem;
+  width: 700rem;
   max-width: 100%;
-  color: #fcf4ff;
+  color: var(--color-paper);
   font-size: 48rem;
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -328,7 +338,7 @@ p + p {
 .footer__form-fields {
   display: flex;
   align-items: center;
-  margin-top: 20rem;
+  margin-top: 27rem;
 }
 
 .footer__label {
@@ -341,6 +351,7 @@ p + p {
 
 .footer__input {
   width: 484rem;
+  min-width: 0;
   height: 71rem;
   padding: 0 42rem 0 22rem;
   border: none;
@@ -405,10 +416,11 @@ p + p {
 }
 
 .footer__socials {
+  grid-area: socials;
   display: flex;
   align-items: center;
   gap: 18rem;
-  margin-top: 57rem;
+  margin-top: 28rem;
 }
 
 .footer__social-link {
@@ -421,25 +433,28 @@ p + p {
 .footer__social-link--vk {
   width: 74rem;
   height: 47rem;
-  background-image: url('../images/footer/vk.svg');
+  background-image: url('../images/styleguide/icon-vk-default.svg');
 }
 
 .footer__social-link--telegram {
   width: 60rem;
   height: 52rem;
-  background-image: url('../images/footer/telegram.svg');
+  background-image: url('../images/styleguide/icon-telegram-default.svg');
 }
 
-.footer__social-link:hover {
-  opacity: 0.7;
+.footer__social-link--vk:hover,
+.footer__social-link--vk:focus-visible {
+  background-image: url('../images/styleguide/icon-vk-hover.svg');
+}
+
+.footer__social-link--telegram:hover,
+.footer__social-link--telegram:focus-visible {
+  background-image: url('../images/styleguide/icon-telegram-hover.svg');
 }
 
 .footer__credits {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20rem;
-  margin-top: auto;
+  grid-area: credits;
+  align-self: end;
   padding-top: 36rem;
 }
 
@@ -447,10 +462,6 @@ p + p {
   margin: 0;
   font-size: 20rem;
   line-height: 1.1;
-}
-
-.footer__school {
-  width: 274rem;
 }
 
 .footer__decoration {

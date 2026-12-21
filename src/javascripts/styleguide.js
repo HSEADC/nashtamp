@@ -2,9 +2,19 @@ import '../stylesheets/style.css';
 import './footer.js';
 
 import photoOriginal from '../images/styleguide/photo-original.webp';
-import photoContrast from '../images/styleguide/photo-contrast.webp';
-import photoTinted from '../images/styleguide/photo-tinted.webp';
-import photoOverlay from '../images/styleguide/photo-overlay.webp';
+import photoCyan from '../images/styleguide/photo-cyan.webp';
+import photoMagenta from '../images/styleguide/photo-magenta.webp';
+import photoYellow from '../images/styleguide/photo-yellow.webp';
+import photoDark from '../images/styleguide/photo-dark.webp';
+
+// при открытии страницы начинаем с самого верха
+history.scrollRestoration = 'manual';
+
+if (location.hash) {
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
+window.scrollTo(0, 0);
 
 // боковое меню
 
@@ -22,22 +32,16 @@ links.forEach((link) => {
   });
 });
 
-// закрытие меню при нажатии за его пределами
-
 document.addEventListener('click', (event) => {
   if (!sidebar.contains(event.target)) {
     burger.classList.remove('styleguide-nav__burger--active');
   }
 });
 
-// закрытие меню клавишей escape
-
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    if (burger.classList.contains('styleguide-nav__burger--active')) {
-      burger.classList.remove('styleguide-nav__burger--active');
-      burger.focus();
-    }
+  if (event.key === 'Escape' && burger.classList.contains('styleguide-nav__burger--active')) {
+    burger.classList.remove('styleguide-nav__burger--active');
+    burger.focus();
   }
 });
 
@@ -64,8 +68,6 @@ function updateNavigation() {
     link.classList.remove('styleguide-nav__link--active');
   });
 
-  // выделение последнего раздела в конце страницы
-
   if (main.getBoundingClientRect().bottom <= window.innerHeight) {
     activeLink = links[links.length - 1];
   }
@@ -87,8 +89,6 @@ const sliders = character.querySelectorAll('.brand-character__slider');
 let sliderIndex = 0;
 let sliderTimer;
 
-// сброс ползунков
-
 function resetSliders() {
   clearTimeout(sliderTimer);
   sliderIndex = 0;
@@ -97,8 +97,6 @@ function resetSliders() {
     slider.classList.remove('brand-character__slider--filled');
   });
 }
-
-// последовательное движение ползунков
 
 function animateSliders() {
   if (sliderIndex < sliders.length) {
@@ -116,8 +114,6 @@ function animateSliders() {
     sliderTimer = setTimeout(animateSliders, 400);
   }
 }
-
-// запуск анимации при появлении блока на экране
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -137,17 +133,25 @@ observer.observe(character);
 const photoButtons = document.querySelectorAll('.photo-style__button');
 const photoImage = document.querySelector('#photo-image');
 
-const photos = [photoOriginal, photoContrast, photoTinted, photoOverlay];
+const photos = [
+  photoOriginal,
+  photoCyan,
+  photoMagenta,
+  photoYellow,
+  photoDark,
+];
 
 photoButtons.forEach((button, index) => {
   button.addEventListener('click', () => {
     photoButtons.forEach((item) => {
       item.classList.remove('photo-style__button--active');
+      item.setAttribute('aria-pressed', 'false');
     });
 
     button.classList.add('photo-style__button--active');
+    button.setAttribute('aria-pressed', 'true');
 
     photoImage.src = photos[index];
-    photoImage.alt = button.textContent.trim();
+    photoImage.alt = button.textContent.trim() + ' — пример фотостиля';
   });
 });

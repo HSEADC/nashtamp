@@ -52,15 +52,15 @@
 }
 
 .brand-character__slider--experimental {
-  --target: 51%;
+  --target: 47%;
 }
 
 .brand-character__slider--ironic {
-  --target: 48%;
+  --target: 58%;
 }
 
 .brand-character__slider--accessible {
-  --target: 60%;
+  --target: 64%;
 }
 
 .brand-character__thumb {
@@ -98,14 +98,14 @@
   transform: translateY(-18rem);
 }
 
-/* фотостиль */
-.photo-style__button {
-  transition: transform 0.2s ease;
-}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .styleguide .photo-style__button {
+    transition: transform 0.2s ease;
+  }
 
-.photo-style__button:hover,
-.photo-style__button--active {
-  transform: translateX(var(--photo-shift, 6rem));
+  .styleguide .photo-style__button:hover {
+    transform: translateX(var(--photo-shift, 6rem));
+  }
 }
 
 /* карточки */
@@ -124,7 +124,6 @@
   .brand-values__item,
   .brand-values__item::before,
   .palette__swatch,
-  .photo-style__button,
   .styleguide-nav__link,
   .styleguide-nav__link::before,
   .article-card {

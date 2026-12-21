@@ -98,7 +98,7 @@ window.addEventListener('pointermove', event => {
   }
 
   cursor.style.translate = `${event.clientX - 25}px ${event.clientY - 25}px`;
-  cursor.classList.toggle('site-cursor--footer', Boolean(target.closest('.footer')));
+  cursor.classList.toggle('site-cursor--footer', Boolean(target.closest('.footer, .styleguide-nav')));
   const action = target.closest(cursorActions);
   cursor.classList.toggle('site-cursor--pointer', Boolean(backdrop || action));
   document.documentElement.classList.add('has-site-cursor');
