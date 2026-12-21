@@ -19,7 +19,7 @@ const pages = {
 
 export default defineConfig(({ command, isPreview }) => ({
   root,
-  base: command === 'build' || isPreview ? '/stick-it/' : '/',
+  base: command === 'build' || isPreview ? '/nashtamp/' : '/',
   build: {
     outDir,
     emptyOutDir: true,
