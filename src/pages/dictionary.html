@@ -3,19 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Словарь</title>
+    <title>словарь</title>
     <style media="(prefers-reduced-motion: no-preference)">
-      @view-transition { navigation: auto; }
+      @view-transition {
+        navigation: auto;
+      }
     </style>
-    <link rel="preload" href="../fonts/MenoeGrotesquePro-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link
+      rel="preload"
+      href="../fonts/MenoeGrotesquePro-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <link rel="stylesheet" href="../stylesheets/style.css" />
-    <link rel="icon" href="../images/icon.svg" />
+    <link rel="icon" href="../images/icon.png" />
   </head>
   <body class="page page--dictionary">
     <header class="header header--sticky">
       <a class="header__logo" href="../index.html">
         <img src="../images/header/LogoDefault.svg" alt="наштамп" />
-        <img class="header__logo-hover" src="../images/header/LogoHover.svg" alt="" aria-hidden="true" />
+        <img
+          class="header__logo-hover"
+          src="../images/header/LogoHover.svg"
+          alt=""
+          aria-hidden="true"
+        />
       </a>
       <button
         class="header__burger"
@@ -26,28 +39,84 @@
         aria-expanded="false"
       ></button>
       <nav class="header__nav" id="header-nav">
-        <a class="header__link header__link--about" href="about.html">О&nbsp;нас</a>
-        <a class="header__link header__link--dictionary header__link--active" href="dictionary.html" aria-current="page">Словарь</a>
+        <a class="header__link header__link--about" href="about.html"
+          >О&nbsp;нас</a
+        >
+        <a
+          class="header__link header__link--dictionary header__link--active"
+          href="dictionary.html"
+          aria-current="page"
+          >Словарь</a
+        >
       </nav>
     </header>
 
     <main class="page__content">
       <section class="dictionary__hero">
-        <img class="dictionary__hero-decor dictionary__hero-decor--blue" src="../images/dictionary/BlueSquares.svg" alt="" aria-hidden="true" />
-        <img class="dictionary__hero-decor dictionary__hero-decor--pink" src="../images/dictionary/PinkSquares.svg" alt="" aria-hidden="true" />
-        <img class="dictionary__hero-decor dictionary__hero-decor--arrows" src="../images/dictionary/Arrows.svg" alt="" aria-hidden="true" />
+        <img
+          class="dictionary__hero-decor dictionary__hero-decor--blue"
+          src="../images/dictionary/BlueSquares.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="dictionary__hero-decor dictionary__hero-decor--pink"
+          src="../images/dictionary/PinkSquares.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="dictionary__hero-decor dictionary__hero-decor--arrows"
+          src="../images/dictionary/Arrows.svg"
+          alt=""
+          aria-hidden="true"
+        />
         <h1>здесь найдётся объяснение любому непонятному термину</h1>
       </section>
       <nav class="dictionary__filters" aria-label="Категории терминов">
-        <button class="filter" type="button" data-category="all" aria-pressed="true">все термины</button>
-        <button class="filter" type="button" data-category="создание" aria-pressed="false">создание</button>
-        <button class="filter" type="button" data-category="продажи" aria-pressed="false">продажи</button>
-        <button class="filter" type="button" data-category="маркеты" aria-pressed="false">арт-маркеты</button>
+        <button
+          class="filter"
+          type="button"
+          data-category="all"
+          aria-pressed="true"
+        >
+          все термины
+        </button>
+        <button
+          class="filter"
+          type="button"
+          data-category="создание"
+          aria-pressed="false"
+        >
+          создание
+        </button>
+        <button
+          class="filter"
+          type="button"
+          data-category="продажи"
+          aria-pressed="false"
+        >
+          продажи
+        </button>
+        <button
+          class="filter"
+          type="button"
+          data-category="маркеты"
+          aria-pressed="false"
+        >
+          арт-маркеты
+        </button>
       </nav>
       <div class="dictionary__grid" aria-live="polite"></div>
-      <noscript>Для фильтрации и просмотра определений включите JavaScript.</noscript>
+      <noscript
+        >Для фильтрации и просмотра определений включите JavaScript.</noscript
+      >
       <dialog class="dictionary__dialog" aria-labelledby="term-title">
-        <button class="dictionary__close" type="button" aria-label="Закрыть"></button>
+        <button
+          class="dictionary__close"
+          type="button"
+          aria-label="Закрыть"
+        ></button>
         <small class="dictionary__category"></small>
         <h2 id="term-title"></h2>
         <p class="dictionary__definition"></p>
