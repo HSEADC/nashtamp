@@ -1,0 +1,20 @@
+<svg width="33" height="73" viewBox="0 0 33 73" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_g_21_3347)">
+<rect x="2.05664" y="2.05664" width="28.1426" height="68.2734" fill="url(#paint0_linear_21_3347)"/>
+</g>
+<defs>
+<filter id="filter0_g_21_3347" x="4.76837e-07" y="4.76837e-07" width="32.2559" height="72.3867" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="9518" />
+<feDisplacementMap in="shape" scale="4.1132802963256836" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_21_3347">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_21_3347" x1="2.05664" y1="36.1934" x2="30.1992" y2="36.1934" gradientUnits="userSpaceOnUse">
+<stop offset="0.0721154" stop-color="#FF37A3"/>
+<stop offset="1" stop-color="#FF37A3" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

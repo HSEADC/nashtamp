@@ -343,6 +343,7 @@ let revision = 0;
 let savedScroll = 0;
 let savedPadding = '';
 let opener;
+let linkedTerm = new URL(location.href).searchParams.get('term');
 
 function animate(element, frames) {
   return element.animate(frames, { duration: reduced.matches ? 0 : 180, easing: 'ease' }).finished.catch(() => {});
@@ -404,6 +405,12 @@ async function closeTerm() {
   document.body.style.paddingRight = savedPadding;
   window.scrollTo(0, savedScroll);
   opener?.focus({ preventScroll: true });
+  if (linkedTerm) {
+    const url = new URL(location.href);
+    url.searchParams.delete('term');
+    history.replaceState(history.state, '', url);
+    linkedTerm = null;
+  }
   closing = false;
 }
 
@@ -431,3 +438,6 @@ dialog.addEventListener('cancel', event => {
   closeTerm();
 });
 render();
+
+const initialTerm = terms.find(term => term.id === linkedTerm);
+if (initialTerm) openTerm(initialTerm, grid.querySelector(`[data-id="${initialTerm.id}"]`));

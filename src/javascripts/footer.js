@@ -52,6 +52,16 @@ form.addEventListener('submit', async (event) => {
 
 
 // Видимый курсор следует за системной активной точкой без интерполяции координат.
+const cursorActions = [
+  'a[href]:not([href=""]):not([href="#"])',
+  'button.header__burger',
+  'button.styleguide-nav__burger',
+  'button.photo-style__button',
+  'button.footer__submit',
+  '.dictionary__filters button[data-category]',
+  'button.dictionary__card[data-id]',
+  'button.dictionary__close'
+].join(',');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 const cursor = document.createElement('div');
 cursor.className = 'site-cursor';
@@ -69,13 +79,28 @@ window.addEventListener('pointermove', event => {
     return;
   }
   const target = document.elementFromPoint(event.clientX, event.clientY);
-  if (!target || target.closest('input, textarea, select, [contenteditable], [class$="__thumb"], button:disabled')) {
+  if (!target || target.closest('input, textarea, select, [contenteditable], [class$="__thumb"], button:disabled:not(.page--home .button--print)')) {
     hideCursor();
     return;
   }
+  const modal = document.querySelector('.dictionary__dialog[open]');
+  const backdrop = modal && target === modal && (() => {
+    const bounds = modal.getBoundingClientRect();
+    return event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom;
+  })();
+  if (modal && !cursor.matches(':popover-open')) {
+    cursor.setAttribute('popover', 'manual');
+    cursor.showPopover();
+  } else if (!modal && cursor.hasAttribute('popover')) {
+    cursor.hidePopover();
+    cursor.removeAttribute('popover');
+  }
+
   cursor.style.translate = `${event.clientX - 25}px ${event.clientY - 25}px`;
   cursor.classList.toggle('site-cursor--footer', Boolean(target.closest('.footer')));
-  cursor.classList.toggle('site-cursor--pointer', Boolean(target.closest('a, button, .home__item, .home__cards .article-card')));
+  const action = target.closest(cursorActions);
+  cursor.classList.toggle('site-cursor--pointer', Boolean(backdrop || action));
   document.documentElement.classList.add('has-site-cursor');
 }, { passive: true });
 
@@ -83,3 +108,11 @@ document.addEventListener('pointerleave', hideCursor);
 window.addEventListener('blur', hideCursor);
 finePointer.addEventListener('change', hideCursor);
 document.addEventListener('pointercancel', hideCursor);
+
+document.querySelector('.dictionary__dialog')?.addEventListener('close', () => {
+  if (cursor.hasAttribute('popover')) {
+    cursor.hidePopover();
+    cursor.removeAttribute('popover');
+  }
+  hideCursor();
+});

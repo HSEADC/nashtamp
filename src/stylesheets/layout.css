@@ -233,7 +233,6 @@ p + p {
 
 .header--sticky .header__logo {
   width: 134rem;
-  filter: invert(1);
 }
 
 .header--sticky .header__nav {
@@ -702,12 +701,34 @@ p + p {
 @media (hover: hover) and (pointer: fine) {
   .has-site-cursor .site-cursor { display: block; }
   .has-site-cursor body, .has-site-cursor body * { cursor: none !important; }
-  /* Нативный курсор остаётся доступен в верхнем слое диалога. */
-  html:has(dialog[open]) .site-cursor { display: none; }
-  .has-site-cursor dialog[open], .has-site-cursor dialog[open] * { cursor: auto !important; }
-  .has-site-cursor dialog[open] button { cursor: pointer !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-cursor span { transition: none; }
+}
+
+.header__logo {
+  display: grid;
+  aspect-ratio: 135 / 34;
+}
+.header__logo img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.header__logo .header__logo-hover { opacity: 0; }
+@media (hover: hover) {
+  .header__logo:hover .header__logo-hover { opacity: 1; }
+  .header__logo:hover img:first-child { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header__logo img { transition: opacity 180ms ease; }
+}
+.site-cursor[popover] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
 }

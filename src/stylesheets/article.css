@@ -26,28 +26,43 @@
     url('../images/about/FrameBottomRight.svg') right bottom;
   background-size: 35rem 36rem;
   background-repeat: no-repeat;
-  margin-bottom: 185rem;
+  margin-bottom: 188rem;
 }
 .article__hero h1 {
-  max-width: 760rem;
+  max-width: 940rem;
   text-align: center;
   font-size: var(--size-h2);
-  line-height: 0.9;
+  line-height: 0.85;
+  margin-bottom: 48rem;
 }
+.article__hero h1 span { display: block; }
 .article mark {
   color: inherit;
-  background: url('../images/article/BlueGradient.svg') left center / 100% 85% no-repeat;
+  background: url('../images/article/BlueGradient.svg#svgView(preserveAspectRatio(none))') left center / 100% 85% no-repeat;
 }
-.article p { max-width: 840rem; line-height: 1.05; }
+.article p { max-width: 830rem; line-height: 1.05; letter-spacing: -0.035em; }
 .article p + p { margin-top: 28rem; }
 .article section { margin-top: 130rem; }
 .article section h2 {
   font-size: var(--size-h3);
+  letter-spacing: -0.035em;
   padding: 0 0 12rem;
-  background: var(--article-heading, url('../images/article/YellowTrail.svg')) -18rem bottom / min(520rem, 100%) 48rem no-repeat;
+  position: relative;
+  isolation: isolate;
 }
-.article section:nth-of-type(2) { --article-heading: url('../images/article/PinkTrail.svg'); }
-.article section:nth-of-type(4) { --article-heading: url('../images/article/BlueTrail.svg'); }
+.article section h2::before {
+  content: '';
+  position: absolute;
+  left: -18rem;
+  bottom: 0;
+  width: min(520rem, 100%);
+  height: 48rem;
+  z-index: -1;
+  background: var(--article-heading, url('../images/article/YellowTrail.svg#svgView(preserveAspectRatio(none))')) left bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.article section:nth-of-type(2) { --article-heading: url('../images/article/PinkTrail.svg#svgView(preserveAspectRatio(none))'); }
+.article section:nth-of-type(4) { --article-heading: url('../images/article/BlueTrail.svg#svgView(preserveAspectRatio(none))'); }
 .article section h2 + p { margin-top: 56rem; }
 .article .article__formula {
   max-width: none;
@@ -58,14 +73,14 @@
 .article .article__callout {
   font-size: var(--size-h4);
   max-width: 960rem;
-  margin: 70rem 0 0 -55rem;
+  margin: 68rem 0 0 -55rem;
   padding: 42rem 0 55rem 55rem;
-  background: url('../images/article/Comp1.svg') left center / 90rem auto no-repeat;
+  background: url('../images/article/Comp1.svg') left center / 90rem 236rem no-repeat;
 }
 .article .article__callout--end {
   margin-top: 130rem;
   background-image: url('../images/article/Comp2.svg');
-  background-size: 145rem auto;
+  background-size: 145rem 236rem;
 }
 .article__examples {
   display: grid;
@@ -75,21 +90,108 @@
 }
 .article__examples h3 {
   font-size: var(--size-text);
-  background: var(--article-heading, url('../images/article/BlueTrail.svg')) left center / 32rem 100% no-repeat;
+  position: relative;
+  isolation: isolate;
 }
-.article__examples > :nth-child(2), .article__examples > :nth-child(3) { --article-heading: url('../images/article/PinkTrail.svg'); }
-.article__examples > :last-child { --article-heading: url('../images/article/YellowTrail.svg'); }
-.article article a { color: #0077b6; text-decoration: underline; }
+.article__examples > :nth-child(2), .article__examples > :nth-child(3) { --article-heading: url('../images/article/PinkTrail.svg#svgView(preserveAspectRatio(none))'); }
+.article__examples > :last-child { --article-heading: url('../images/article/YellowGradientS.svg#svgView(preserveAspectRatio(none))'); }
+.article__term {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  color: #0eafff;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+.article__term--1 { --term-highlight: url('../images/article/RectangleForLink1.svg'); }
+.article__term--2 { --term-highlight: url('../images/article/RectangleForLink2.svg'); }
+.article__term::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--term-highlight) center / 100% 100% no-repeat;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.article__term:focus-visible { color: #2d2329; }
+.article__term:focus-visible::before { opacity: 1; }
+
+@media (hover: hover) {
+  .article__term:hover { color: #2d2329; }
+  .article__term:hover::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article__term, .article__term::before { transition: none; }
+}
 
 @media (max-width: 47.5em) {
   .page--article .article { padding: 20rem 29.5rem 80rem; }
   .article__hero { min-height: 320rem; margin-bottom: 65rem; background-size: 25rem 26rem; }
-  .article__hero h1 { font-size: 40rem; }
+  .article__hero h1 { font-size: var(--size-h2); margin-bottom: 0; }
+  .article__hero h1 span { display: inline; }
   .article p { line-height: 1.15; }
   .article section { margin-top: 65rem; }
-  .article section h2 { background-size: 80% 30rem; }
+  .article section h2::before { width: 80%; height: 30rem; left: -9rem; }
   .article section h2 + p { margin-top: 22rem; }
-  .article .article__callout { margin: 42rem 0 0 -29.5rem; padding: 26rem 0 35rem 29.5rem; background-size: 46rem auto; }
-  .article .article__callout--end { background-size: 70rem auto; }
+  .article .article__callout { margin: 42rem 0 0 -29.5rem; padding: 26rem 0 35rem 29.5rem; background-size: 46rem 120rem; }
+  .article .article__callout--end { background-size: 70rem 122rem; }
   .article__examples { grid-template-columns: 1fr; gap: 24rem; margin-top: 28rem; }
+}
+
+.article__examples h3::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -4rem;
+  left: -16rem;
+  width: 32rem;
+  height: 76rem;
+  background: var(--article-heading, url('../images/article/BlueTrail.svg#svgView(preserveAspectRatio(none))')) left top / 100% 100% no-repeat;
+}
+.article__hero mark {
+  background-size: 100% 100%;
+}
+
+@media (max-width: 47.5em) {
+  .article p { font-size: 16rem; line-height: 0.95; }
+  .article__hero { margin-bottom: 54rem; }
+  .article__hero h1 span { display: block; }
+  .article__hero mark { display: block; width: fit-content; margin-inline: auto; }
+  .article .article__callout {
+    font-size: 22rem;
+    margin-top: 25rem;
+    padding-block: 25rem;
+  }
+  .article section h2 { max-width: 310rem; font-size: 32rem; line-height: 0.95; }
+  .article section h2::before { width: 100%; height: 45rem; }
+  .article .article__formula {
+    font-size: 20rem;
+    text-align: left;
+    background-position: left center;
+    background-size: 100% 100%;
+  }
+}
+
+/* Межблочные отступы по десктопному референсу статьи. */
+@media (min-width: 47.5625em) {
+  .page--article .article { padding-bottom: 162rem; }
+
+  .article article > section:first-of-type { margin-top: 148rem; }
+  .article article > section:nth-of-type(3) { margin-top: 106rem; }
+  .article article > section:nth-of-type(4) { margin-top: 128rem; }
+
+  .article section h2 + p { margin-top: 47rem; }
+  .article article > section:first-of-type > p:first-of-type + p { margin-top: 44rem; }
+  .article .article__formula { margin-top: 23rem; }
+
+  .article__examples {
+    grid-template-columns: repeat(2, minmax(0, 520rem));
+    gap: 48rem 98rem;
+    margin-top: 53rem;
+  }
+
+  .article .article__callout--end { margin-top: 131rem; }
 }

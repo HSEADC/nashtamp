@@ -97,18 +97,70 @@ if (document.body.matches('.page--dictionary, .page--article')) {
 
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 if (document.body.matches('.page--home, .page--about, .page--dictionary')) {
+  const root = document.documentElement;
+  const mouse = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  let x = 0;
+  let y = 0;
+  let targetX = 0;
+  let targetY = 0;
   let frame = 0;
-  function paintParallax() {
-    frame = 0;
-    const amplitude = window.innerWidth < 760 ? 5 : 12;
-    const shift = motion.matches ? Math.sin(window.scrollY / 420) * amplitude : 0;
-    document.body.style.setProperty('--decor-shift', `${shift}px`);
+  let previousTime;
+
+  function interpolate(time) {
+    const elapsed = previousTime === undefined ? 16 : time - previousTime;
+    previousTime = time;
+    const easing = 1 - Math.exp(-elapsed / 85);
+    x += (targetX - x) * easing;
+    y += (targetY - y) * easing;
+    const settled = Math.hypot(targetX - x, targetY - y) < 0.001;
+    if (settled) {
+      x = targetX;
+      y = targetY;
+    }
+    root.style.setProperty('--decor-x', x);
+    root.style.setProperty('--decor-y', y);
+    frame = settled ? 0 : requestAnimationFrame(interpolate);
   }
 
-  window.addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(paintParallax);
+  function schedule() {
+    if (frame) return;
+    previousTime = undefined;
+    frame = requestAnimationFrame(interpolate);
+  }
+
+  function reset() {
+    targetX = 0;
+    targetY = 0;
+    if (x || y || frame) schedule();
+  }
+
+  function clearMotion() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    x = y = targetX = targetY = 0;
+    root.style.removeProperty('--decor-x');
+    root.style.removeProperty('--decor-y');
+  }
+
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') {
+      if (x || y || frame) clearMotion();
+      return;
+    }
+    if (!motion.matches || !mouse.matches) return;
+
+    targetX = Math.max(-1, Math.min(1, event.clientX / window.innerWidth * 2 - 1));
+    targetY = Math.max(-1, Math.min(1, event.clientY / window.innerHeight * 2 - 1));
+    const distance = Math.max(1, Math.hypot(targetX, targetY));
+    targetX /= distance;
+    targetY /= distance;
+    schedule();
   }, { passive: true });
-  motion.addEventListener('change', paintParallax);
+
+  root.addEventListener('pointerleave', reset);
+  window.addEventListener('blur', reset);
+  motion.addEventListener('change', clearMotion);
+  mouse.addEventListener('change', clearMotion);
 
   const mission = document.querySelector('.about__mission');
   if (mission && motion.matches && 'IntersectionObserver' in window) {

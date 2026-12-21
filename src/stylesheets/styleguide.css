@@ -1,7 +1,19 @@
 .styleguide__layout {
+  position: relative;
   display: grid;
   grid-template-columns: 251rem minmax(0, 1fr);
   min-height: 100vh;
+}
+
+.styleguide .styleguide__layout::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: url('../images/papertexture.png') center top / 1440rem auto repeat-y;
+  mix-blend-mode: color-burn;
+  opacity: 0.5;
 }
 
 .styleguide__main {
@@ -1084,4 +1096,12 @@
 /* мобильные изображения скрыты на десктопе */
 .styleguide__image-mobile {
   display: none;
+}
+
+/* Демонстрационные состояния UI-kit */
+#ui-kit .ui-kit__navigation-frame .navigation__link,
+#ui-kit .ui-kit__filters-frame .filter,
+#ui-kit .ui-kit__buttons-frame :is(.button--default, .button--hover),
+#ui-kit .ui-kit__cards-frame .article-card {
+  pointer-events: none;
 }

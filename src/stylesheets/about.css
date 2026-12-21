@@ -638,7 +638,8 @@
 .about__intro::before,
 .about__intro h2::before,
 .about__mission::after {
-  translate: 0 var(--decor-shift, 0px);
+  translate: calc(var(--decor-x, 0) * var(--decor-depth))
+    calc(var(--decor-y, 0) * var(--decor-depth));
 }
 @media (prefers-reduced-motion: no-preference) {
   .about__mission.is-visible::before,
@@ -650,3 +651,8 @@
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
 }
+
+.about__hero::before { --decor-depth: 11px; }
+.about__intro::before { --decor-depth: -16px; }
+.about__intro h2::before { --decor-depth: 9px; }
+.about__mission::after { --decor-depth: -13px; }
