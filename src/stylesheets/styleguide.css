@@ -1338,11 +1338,3 @@
 .styleguide__image-mobile {
   display: none;
 }
-
-/* Демонстрационные состояния UI-kit */
-#ui-kit .ui-kit__navigation-frame .navigation__link,
-#ui-kit .ui-kit__filters-frame .filter,
-#ui-kit .ui-kit__buttons-frame :is(.button--default, .button--hover),
-#ui-kit .ui-kit__cards-frame .article-card {
-  pointer-events: none;
-}
