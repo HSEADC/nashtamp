@@ -89,31 +89,30 @@
 
   /* общий подвал */
   .footer {
-    min-height: 671rem;
-    padding: 14rem 30rem 24rem;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'form' 'nav' 'socials' 'credits';
+    grid-template-rows: auto;
+    min-height: 0;
+    padding: 24rem var(--page-gutter) 114rem;
   }
 
   .footer__nav {
-    width: auto;
-    align-self: stretch;
-    margin-right: -10rem;
+    grid-template-rows: repeat(4, auto);
+    grid-template-columns: 1fr 1fr;
     gap: 0 24rem;
-    font-size: 16rem;
+    margin-top: 24rem;
+    font-size: 18rem;
     line-height: 1.5;
   }
 
   .footer__form {
     width: 100%;
-    margin-top: 46rem;
   }
 
   .footer__title {
-    width: 331rem;
-    font-size: 32rem;
-  }
-
-  .footer__title-line:first-child > span {
-    display: block;
+    width: 100%;
+    font-size: 29rem;
+    line-height: 1.05;
   }
 
   .footer__form-fields {
@@ -135,7 +134,6 @@
     width: 220rem;
     height: 49rem;
     margin-left: 0;
-    margin-right: -15rem;
     font-size: 25rem;
   }
 
@@ -158,8 +156,7 @@
 
   .footer__socials {
     gap: 18rem;
-    margin-top: 33rem;
-    margin-left: -5rem;
+    margin-top: 28rem;
   }
 
   .footer__social-link--vk {
@@ -173,8 +170,7 @@
   }
 
   .footer__credits {
-    padding-top: 42rem;
-    margin-left: -2rem;
+    padding-top: 30rem;
   }
 
   .footer__credits p {
@@ -189,16 +185,19 @@
   .footer__decoration--cyan {
     left: 0;
     right: auto;
-    width: 329rem;
-    height: 112rem;
+    width: 82%;
+    height: 85rem;
   }
 
   .footer__decoration--yellow {
-    height: 184rem;
+    right: 12%;
+    width: 5%;
+    height: 142rem;
   }
 
   .footer__decoration--magenta {
-    height: 270rem;
+    width: 10%;
+    height: 210rem;
   }
 
   /* стайлгайд */
@@ -774,8 +773,17 @@
     min-height: 110rem;
   }
 
+  .layout-grid__figure--tablet,
   .layout-grid__figure--mobile {
     width: 100%;
+  }
+
+  .layout-grid__diagram--mobile .layout-grid__margin {
+    flex-basis: 4.62%;
+  }
+
+  .layout-grid__diagram--mobile .layout-grid__column + .layout-grid__column {
+    margin-left: 3.08%;
   }
 
   .layout-grid__caption {

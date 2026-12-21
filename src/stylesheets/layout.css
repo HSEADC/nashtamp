@@ -164,21 +164,28 @@ p + p {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: 588rem;
-  padding: 19rem 55rem 26rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 334rem;
+  grid-template-areas:
+    'form nav'
+    'socials nav'
+    'credits credits';
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  min-height: 479rem;
+  padding: 20rem 55rem 31rem;
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
 .footer__nav {
+  grid-area: nav;
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-rows: repeat(3, auto);
+  grid-template-rows: repeat(4, 26rem);
   grid-auto-flow: column;
-  align-self: flex-end;
-  width: 334rem;
+  align-self: start;
+  width: 100%;
   gap: 0 45rem;
   font-size: 24rem;
   line-height: 26rem;
@@ -190,7 +197,7 @@ p + p {
 }
 
 .footer__form {
-  margin-top: 0;
+  grid-area: form;
   width: 790rem;
   max-width: 100%;
 }
@@ -211,7 +218,7 @@ p + p {
 .footer__form-fields {
   display: flex;
   align-items: center;
-  margin-top: 40rem;
+  margin-top: 27rem;
 }
 
 .footer__label {
@@ -224,6 +231,7 @@ p + p {
 
 .footer__input {
   width: 484rem;
+  min-width: 0;
   height: 71rem;
   padding: 0 42rem 0 22rem;
   border: none;
@@ -288,10 +296,11 @@ p + p {
 }
 
 .footer__socials {
+  grid-area: socials;
   display: flex;
   align-items: center;
   gap: 18rem;
-  margin-top: 57rem;
+  margin-top: 28rem;
 }
 
 .footer__social-link {
@@ -324,7 +333,8 @@ p + p {
 }
 
 .footer__credits {
-  margin-top: auto;
+  grid-area: credits;
+  align-self: end;
   padding-top: 36rem;
 }
 

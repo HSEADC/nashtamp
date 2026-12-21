@@ -1182,9 +1182,12 @@
   gap: 36rem;
 }
 
+.layout-grid__figure--tablet {
+  width: 68.5%;
+}
+
 .layout-grid__figure--mobile {
-  width: 390rem;
-  max-width: 100%;
+  width: 36.4%;
 }
 
 .layout-grid__dimension-line {
@@ -1230,12 +1233,20 @@
   margin-left: 1.70%;
 }
 
+.layout-grid__diagram--tablet .layout-grid__margin {
+  flex: 0 0 5%;
+}
+
+.layout-grid__diagram--tablet .layout-grid__column + .layout-grid__column {
+  margin-left: 2.6%;
+}
+
 .layout-grid__diagram--mobile .layout-grid__margin {
-  flex: 0 0 4.62%;
+  flex: 0 0 8.5%;
 }
 
 .layout-grid__diagram--mobile .layout-grid__column + .layout-grid__column {
-  margin-left: 3.08%;
+  margin-left: 4.8%;
 }
 
 .layout-grid__column {
@@ -1245,7 +1256,7 @@
 }
 
 .layout-grid__margin {
-  background: #b6abae;
+  background: #b3b3b3;
   border: var(--border-width) solid var(--color-ink);
 }
 
